@@ -1,0 +1,22 @@
+# Apex Dijital Ajans
+
+> Dijitalde fark yaratanlar. Hatay (İskenderun, Antakya) merkezli, İstanbul ve tüm Türkiye geneline hizmet veren çok disiplinli dijital ajans ve işletme teknolojileri ekibi.
+
+## Kurucu Çekirdek
+- Gökhan Demir: Ekonomi (İSTE, İskenderun)
+- Muhammet Türkan: Bilgisayar Mühendisliği (İSTE, İskenderun)
+- Taha Yiğit Kılıç: Makine Mühendisliği (İSTE, İskenderun)
+- Zafer Eryılmaz: Elektrik-Elektronik Mühendisliği (MKÜ, Antakya)
+- Mehmet Eren Kıvrak: Yönetim Bilişim Sistemleri (MKÜ, Antakya)
+
+## Çözüm Sayfaları
+- `/cozumler/web-ve-eticaret`: Kurumsal web siteleri, çok dilli siteler, e-ticaret ve QR sipariş altyapıları.
+- `/cozumler/yapay-zeka-otomasyon`: 7/24 AI WhatsApp/Instagram asistanları, randevu akışları, Mini-CRM ve iş akışı otomasyonları.
+- `/cozumler/ozel-yazilim-mobil`: Bayi, sipariş ve stok web panelleri, iOS/Android mobil uygulamalar ve ERP/API entegrasyonları.
+- `/cozumler/sosyal-medya-reklam`: Sosyal medya yönetimi, video prodüksiyon, Meta/Google Ads ve yerel Haritalar/SEO.
+- `/cozumler/marka-ve-3d-tasarim`: Logo, kurumsal kimlik, ambalaj, sunum, 3D ürün modelleme ve 360° deneyimler.
+- `/cozumler/sanayi-ve-b2b`: Üretim iş emri takibi, teknik 3D katalog, IoT izleme ve B2B ihracat altyapısı.
+- `/cozumler/isletme-sistemleri`: Barkod ve stok, restoran adisyon, kuyumcu, araç kiralama yazılımları ve satış noktası donanımları.
+- `/katalog`: Tüm dijital ajans hizmetleri kataloğu.
+- `/hakkimizda`: Kurucu ekip, çalışma ilkeleri ve 5 adımlı süreç.
+- `/bilgi-al`: Seçilen hizmetleri doğrudan WhatsApp (0506 092 84 82) üzerinden iletme ekranı.

@@ -1,3 +1,5 @@
+import { assetUrl } from './brand';
+
 export interface AgencyService {
   id: string;
   categoryId: number;
@@ -21,63 +23,63 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortLabel: 'Web & E‑Ticaret',
     name: 'Web Sitesi, E‑Ticaret ve Dijital Altyapı',
     pillarSlug: 'web-ve-eticaret',
-    image: '/images/web-dark-desk.jpg',
+    image: assetUrl('/images/web-dark-desk.jpg'),
   },
   {
     id: 2,
     shortLabel: 'Yapay Zekâ & Otomasyon',
     name: 'Yapay Zekâ ve İş Süreci Otomasyonu',
     pillarSlug: 'yapay-zeka-otomasyon',
-    image: '/images/ai-workflow-dark.jpg',
+    image: assetUrl('/images/ai-workflow-dark.jpg'),
   },
   {
     id: 3,
     shortLabel: 'Özel Yazılım & Mobil',
     name: 'Özel Yazılım, Web Panelleri ve Mobil Uygulama',
     pillarSlug: 'ozel-yazilim-mobil',
-    image: '/images/software-dark-studio.jpg',
+    image: assetUrl('/images/software-dark-studio.jpg'),
   },
   {
     id: 4,
     shortLabel: 'Sosyal Medya & Video',
     name: 'Sosyal Medya, Video Prodüksiyon ve Yayıncılık',
     pillarSlug: 'sosyal-medya-reklam',
-    image: '/images/media-cinema-set.jpg',
+    image: assetUrl('/images/media-cinema-set.jpg'),
   },
   {
     id: 5,
     shortLabel: 'Reklam & SEO',
     name: 'Dijital Reklam, SEO ve Performans Pazarlama',
     pillarSlug: 'sosyal-medya-reklam',
-    image: '/images/svc-media.jpg',
+    image: assetUrl('/images/svc-media.jpg'),
   },
   {
     id: 6,
     shortLabel: 'Marka & 3D Tasarım',
     name: 'Marka Kimliği, Grafik, 3D ve Sunumlar',
     pillarSlug: 'marka-ve-3d-tasarim',
-    image: '/images/svc-brand.jpg',
+    image: assetUrl('/images/svc-brand.jpg'),
   },
   {
     id: 7,
     shortLabel: 'Etkinlik & PR',
     name: 'Etkinlik, Sponsorluk, PR ve Topluluk',
     pillarSlug: 'sosyal-medya-reklam',
-    image: '/images/studio-loft.jpg',
+    image: assetUrl('/images/studio-loft.jpg'),
   },
   {
     id: 8,
     shortLabel: 'Sanayi & B2B',
     name: 'Sanayi, Mühendislik ve Kurumsal Dönüşüm',
     pillarSlug: 'sanayi-ve-b2b',
-    image: '/images/svc-industry.jpg',
+    image: assetUrl('/images/svc-industry.jpg'),
   },
   {
     id: 9,
     shortLabel: 'İnteraktif & 360°',
     name: 'İnteraktif Deneyim, 360° ve Özel Kreatif',
     pillarSlug: 'marka-ve-3d-tasarim',
-    image: '/images/arch-obsidian.jpg',
+    image: assetUrl('/images/arch-obsidian.jpg'),
   },
 ];
 

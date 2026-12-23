@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDownIcon as ArrowDown } from '@phosphor-icons/react/ArrowDown';
 import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
 import { SOLUTION_PILLARS } from '../data/pillars';
+import { assetUrl } from '../data/brand';
 import { Founders } from '../components/Founders';
 import { Invitation } from '../components/Footer';
 
@@ -11,7 +12,7 @@ function Hero() {
     <section className="hero ink" aria-label="APEX vitrini">
       <div className="hero-images">
         <img
-          src="/images/arch-obsidian.jpg"
+          src={assetUrl('/images/arch-obsidian.jpg')}
           alt="Akşam ışığının aydınlattığı siyah cephe ve keskin çatı hattı"
           fetchPriority="high"
         />
@@ -84,7 +85,7 @@ function Journey() {
         <div className="story">
           {journey.map(scene => (
             <Link key={scene.slug} to={'/cozumler/' + scene.slug}>
-              <div className="crop"><img alt={scene.alt} src={'/images/' + scene.image + '.jpg'} loading="lazy" /></div>
+              <div className="crop"><img alt={scene.alt} src={assetUrl('/images/' + scene.image + '.jpg')} loading="lazy" /></div>
               <h3>{scene.title} <ArrowUpRight aria-hidden /></h3>
               <p>{scene.body}</p>
             </Link>

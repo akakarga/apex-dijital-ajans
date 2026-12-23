@@ -1,6 +1,6 @@
 import { Founders } from '../components/Founders';
 import { Invitation } from '../components/Footer';
-import { OPERATING_PRINCIPLES, PROCESS_STEPS } from '../data/brand';
+import { OPERATING_PRINCIPLES, PROCESS_STEPS, assetUrl } from '../data/brand';
 
 export function AboutPage() {
   return (
@@ -10,11 +10,11 @@ export function AboutPage() {
           <h1 className="headline">Apex Dijital Ajans<span className="period">.</span></h1>
           <p>İskenderun ve Antakya’da çalışan beş kurucuyuz. İstanbul ve Türkiye’nin dört bir yanındaki işletmeler için tasarım, yazılım ve saha işlerini birlikte yürütüyoruz.</p>
         </div>
-        <img fetchPriority="high" src="/images/studio-loft.jpg" alt="Yüksek pencereli stüdyoda gün ışığı alan uzun çalışma masası" />
+        <img fetchPriority="high" src={assetUrl('/images/studio-loft.jpg')} alt="Yüksek pencereli stüdyoda gün ışığı alan uzun çalışma masası" />
       </section>
       <Founders detailed />
       <section className="principles ink">
-        <img src="/images/arch-obsidian.jpg" alt="Gün batımında bir yapının keskin köşe detayı" loading="lazy" />
+        <img src={assetUrl('/images/arch-obsidian.jpg')} alt="Gün batımında bir yapının keskin köşe detayı" loading="lazy" />
         <div className="space">
           <h2>Çalışma ilkelerimiz<span className="period">.</span></h2>
           {OPERATING_PRINCIPLES.map(item => (

@@ -1,3 +1,5 @@
+import { assetUrl } from './brand';
+
 export interface VisualFrame {
   src: string;
   alt: string;
@@ -26,16 +28,16 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     title: 'Web Sitesi ve E‑Ticaret Altyapısı',
     tagline: 'Ziyaretçileriniz telefondan ürünleri inceleyebilsin, teklif isteyebilsin ve sipariş verebilsin.',
     cardNote: 'Kurumsal siteler, çok dilli ihracat vitrinleri, e‑ticaret ve QR sipariş sistemleri.',
-    image: '/images/web-dark-desk.jpg',
+    image: assetUrl('/images/web-dark-desk.jpg'),
     imageAlt: 'Koyu taş çalışma masasında minimalist web tasarım ızgarası gösteren stüdyo monitörü',
     gallery: [
       {
-        src: '/images/web-mobile-hands.jpg',
+        src: assetUrl('/images/web-mobile-hands.jpg'),
         alt: 'Gün ışığında elde tutulan akıllı telefonda sade mobil e‑ticaret ürün galerisi',
         caption: 'Ürün sayfasından siparişe kısa bir yol.',
       },
       {
-        src: '/images/svc-web.jpg',
+        src: assetUrl('/images/svc-web.jpg'),
         alt: 'Dizüstü bilgisayar ve telefonda bütünleşik kurumsal web ve mağaza arayüzü',
         caption: 'Aynı mağaza, masaüstüne ve telefona uyarlanan tasarım.',
       },
@@ -62,16 +64,16 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     title: 'Yapay Zekâ ve İş Süreci Otomasyonu',
     tagline: 'Müşteri sorularını yanıtlayan, randevuları takvime işleyen ve ekibinize haber veren sistemler kuruyoruz.',
     cardNote: 'WhatsApp/Instagram AI asistanları, otomatik randevu, Mini‑CRM ve PDF teklif akışları.',
-    image: '/images/ai-workflow-dark.jpg',
+    image: assetUrl('/images/ai-workflow-dark.jpg'),
     imageAlt: 'Koyu obsidyen masada bağlantılı akıllı iş akışı düğümlerini gösteren ekran ve telefon',
     gallery: [
       {
-        src: '/images/svc-ai.jpg',
+        src: assetUrl('/images/svc-ai.jpg'),
         alt: 'Gün ışığında çalışma masasında mesajlaşma ve randevu asistanını gösteren akıllı telefon',
         caption: 'WhatsApp ve Instagram’da sık sorulan sorulara otomatik yanıt.',
       },
       {
-        src: '/images/hero-agency.jpg',
+        src: assetUrl('/images/hero-agency.jpg'),
         alt: 'Çoklu cihazda düzenli dijital müşteri akışı ve arayüz görünümü',
         caption: 'Formdan takvime, CRM’den teklife kadar otomatik veri akışı.',
       },
@@ -98,16 +100,16 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     title: 'Özel Yazılım, Web Panelleri ve Mobil Uygulama',
     tagline: 'Bayi siparişlerini, stokları ve saha işlerini ekibinizin çalışma biçimine göre tek uygulamada topluyoruz.',
     cardNote: 'Bayi, sipariş ve stok panelleri, iOS/Android uygulamalar ve ERP/API entegrasyonları.',
-    image: '/images/software-dark-studio.jpg',
+    image: assetUrl('/images/software-dark-studio.jpg'),
     imageAlt: 'Koyu ceviz mühendislik masasında veri grafikleri ve yönetim paneli gösteren monitör ve tablet',
     gallery: [
       {
-        src: '/images/svc-software.jpg',
+        src: assetUrl('/images/svc-software.jpg'),
         alt: 'Aydınlık çalışma yüzeyinde sade operasyon ve analiz ekranları gösteren tablet ve telefon',
         caption: 'Yönetici, saha ekibi ve bayiler için her cihazdan erişilebilir paneller.',
       },
       {
-        src: '/images/studio-loft.jpg',
+        src: assetUrl('/images/studio-loft.jpg'),
         alt: 'Geniş gün ışığı alan mimari tasarım ve mühendislik stüdyosu çalışma masası',
         caption: 'Prototipten canlı sisteme uçtan uca yazılım mühendisliği.',
       },
@@ -134,16 +136,16 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     title: 'Sosyal Medya, Video Prodüksiyon ve Reklam',
     tagline: 'Ürün çekiminden yayına kadar içeriğinizi hazırlıyor, hangi reklamın talep getirdiğini takip ediyoruz.',
     cardNote: 'Kısa video kurgusu, yerinde prodüksiyon, Meta ve Google Ads, yerel Haritalar ve SEO.',
-    image: '/images/media-cinema-set.jpg',
+    image: assetUrl('/images/media-cinema-set.jpg'),
     imageAlt: 'Ticari video çekim setinde sinema kamerası, yönetmen monitörü ve ürün aydınlatması',
     gallery: [
       {
-        src: '/images/svc-media.jpg',
+        src: assetUrl('/images/svc-media.jpg'),
         alt: 'Doğal gün ışığı alan fotoğraf ve ürün çekim stüdyosu',
         caption: 'Marka diline uyumlu ürün, mekân ve dikey video prodüksiyonu.',
       },
       {
-        src: '/images/web-mobile-hands.jpg',
+        src: assetUrl('/images/web-mobile-hands.jpg'),
         alt: 'Akıllı telefonda marka vitrini ve dijital kampanya deneyimi',
         caption: 'Doğru hedefleme ve dönüşüm takibiyle yönetilen performans kampanyaları.',
       },
@@ -170,17 +172,17 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     title: 'Marka Kimliği, Grafik, 3D ve İnteraktif Deneyim',
     tagline: 'İlk bakışta güven veren, baskıdan dijital ekrana her temas noktasında tutarlı görsel duruş.',
     cardNote: 'Logo, kurumsal kimlik, ambalaj, sunum dosyaları, 3D ürün modelleme ve 360° deneyimler.',
-    image: '/images/svc-brand.jpg',
+    image: assetUrl('/images/svc-brand.jpg'),
     imageAlt: 'Traverten yüzeyde mat siyah ambalaj kutusu, altın geometrik simge, kâğıt dokuları ve renk kartelaları',
     gallery: [
       {
-        src: '/images/arch-obsidian.jpg',
+        src: assetUrl('/images/arch-obsidian.jpg'),
         alt: 'Altın akşam ışığı alan monolitik siyah bazalt mimari cephe detayı',
         caption: 'Mekân, tabela ve fiziksel dünyada ağırlığını hissettiren marka dili.',
         position: 'center top',
       },
       {
-        src: '/images/studio-engineering.jpg',
+        src: assetUrl('/images/studio-engineering.jpg'),
         alt: 'Doğal ışık altında mimari eskiz defteri ve hassas pirinç kumpas',
         caption: 'Ölçülü tipografi, baskı standardı ve tutarlı kurumsal rehber.',
       },
@@ -207,16 +209,16 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     title: 'Sanayi, Mühendislik ve Kurumsal B2B Dönüşüm',
     tagline: 'Fabrikadaki iş emrinden yurt dışındaki alıcının teklif talebine kadar üretim ve satış verilerini bağlıyoruz.',
     cardNote: 'İş emri takip panelleri, çok dilli teknik 3D kataloglar, IoT izleme ve B2B ihracat altyapısı.',
-    image: '/images/svc-industry.jpg',
+    image: assetUrl('/images/svc-industry.jpg'),
     imageAlt: 'Modern CNC atölyesinde hassas işlenmiş metal parçalar ve teknik üretim ekranı gösteren tablet',
     gallery: [
       {
-        src: '/images/software-dark-studio.jpg',
+        src: assetUrl('/images/software-dark-studio.jpg'),
         alt: 'Mühendislik masasında canlı üretim ve performans takip ekranları',
         caption: 'Üretim, vardiya, stok ve sensör verileri için canlı takip ekranları.',
       },
       {
-        src: '/images/studio-engineering.jpg',
+        src: assetUrl('/images/studio-engineering.jpg'),
         alt: 'Teknik çizim defteri ve hassas ölçüm aletleriyle çalışma alanı',
         caption: 'Saha dilini bilen mühendis çekirdekle gerçekçi dijital dönüşüm.',
       },
@@ -243,16 +245,16 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     title: 'İşletme Sistemleri ve Satış Noktası Donanımı',
     tagline: 'Müşterinizin sizi bulduğu andan kasadaki fişe ve anlık stok düşümüne kadar tek düzen.',
     cardNote: 'Barkod ve stok, restoran adisyon, kuyumcu ve filo yazılımları ile POS donanım kurulumları.',
-    image: '/images/commerce-bridge.jpg',
+    image: assetUrl('/images/commerce-bridge.jpg'),
     imageAlt: 'Gün ışığında traverten satış tezgâhında çift ekranlı dokunmatik POS terminali ve termal fiş yazıcısı',
     gallery: [
       {
-        src: '/images/web-mobile-hands.jpg',
+        src: assetUrl('/images/web-mobile-hands.jpg'),
         alt: 'Mobilde dijital vitrin ve QR sipariş akışını kullanan müşteri',
         caption: 'QR menü, çevrim içi mağaza ve satış noktası birbiriyle uyumlu çalışır.',
       },
       {
-        src: '/images/studio-loft.jpg',
+        src: assetUrl('/images/studio-loft.jpg'),
         alt: 'Analiz, kurulum planlaması ve saha desteği yürüten modern çalışma alanı',
         caption: 'Keşiften kuruluma, personel eğitiminden desteğe tek muhatap.',
       },

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
+import { assetUrl } from '../data/brand';
 
 export function NotFoundPage() {
   return (
@@ -12,7 +13,7 @@ export function NotFoundPage() {
           <Link to="/katalog" className="text-link">Katalog <ArrowUpRight aria-hidden /></Link>
         </div>
       </div>
-      <img src="/images/arch-obsidian.jpg" alt="" />
+      <img src={assetUrl('/images/arch-obsidian.jpg')} alt="" />
     </section>
   );
 }

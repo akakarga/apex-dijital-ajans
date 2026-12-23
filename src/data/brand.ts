@@ -26,6 +26,10 @@ export interface DeliveryPillar {
 export const WHATSAPP_E164 = '905060928482';
 export const WHATSAPP_DISPLAY = '0506\u00A0092\u00A084\u00A082';
 
+export function assetUrl(path: string): string {
+  return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+}
+
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(message)}`;
 }

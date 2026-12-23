@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
 import { PlusIcon as Plus } from '@phosphor-icons/react/Plus';
-import { FOUNDERS } from '../data/brand';
+import { FOUNDERS, assetUrl } from '../data/brand';
 
 export function Founders({ detailed = false }: { detailed?: boolean }) {
   return (
     <section className="wrap space founders">
       <div className="team-image">
-        <img src={detailed ? '/images/studio-engineering.jpg' : '/images/studio-loft.jpg'}
+        <img src={assetUrl(detailed ? '/images/studio-engineering.jpg' : '/images/studio-loft.jpg')}
           alt={detailed ? 'Geometrik çizimler ve pirinç kumpas' : 'Gün ışığı alan ortak çalışma masası'} loading="lazy" />
       </div>
       <div>

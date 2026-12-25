@@ -1,10 +1,20 @@
+export interface FounderSocials {
+  linkedin?: string;
+  github?: string;
+  instagram?: string;
+  phone?: string;
+}
+
 export interface Founder {
+  id: string;
   initials: string;
   name: string;
   discipline: string;
   university: string;
   city: string;
   focus: string;
+  bio: string;
+  socials: FounderSocials;
 }
 
 export interface OperatingPrinciple {
@@ -23,6 +33,7 @@ export interface DeliveryPillar {
   description: string;
 }
 
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://akakarga.github.io/apex-dijital-ajans').replace(/\/+$/, '');
 export const WHATSAPP_E164 = '905060928482';
 export const WHATSAPP_DISPLAY = '0506\u00A0092\u00A084\u00A082';
 
@@ -36,44 +47,61 @@ export function buildWhatsAppUrl(message: string): string {
 
 export const FOUNDERS: Founder[] = [
   {
+    id: 'gokhan-demir',
     initials: 'GD',
     name: 'Gökhan Demir',
     discipline: 'Ekonomi',
     university: 'İSTE',
     city: 'İskenderun',
     focus: 'İş modeli analizi, büyüme stratejisi ve ticari kapsam mimarisi.',
+    bio: 'APEX projelerinde ticari değer, fiyat-fayda dengesi ve sürdürülebilir büyüme stratejisini kurgular. İşletmelerin gerçek gelir hedeflerini dijital yatırımla ölçülebilir biçimde eşleştirir.',
+    socials: {
+      github: 'https://github.com/akakarga',
+    },
   },
   {
+    id: 'muhammet-turkan',
     initials: 'MT',
     name: 'Muhammet Türkan',
     discipline: 'Bilgisayar Mühendisliği',
     university: 'İSTE',
     city: 'İskenderun',
     focus: 'Web ve mobil yazılım mimarisi, yapay zekâ otomasyonları ve sistem entegrasyonu.',
+    bio: 'Özel web uygulamaları, mobil ürünler, yapay zekâ destekli iş akışları ve API entegrasyonlarının uçtan uca yazılım mühendisliğini yürütür.',
+    socials: {},
   },
   {
+    id: 'taha-yigit-kilic',
     initials: 'TK',
     name: 'Taha Yiğit Kılıç',
     discipline: 'Makine Mühendisliği',
     university: 'İSTE',
     city: 'İskenderun',
-    focus: 'Sanayi süreç analizi, 3D teknik görselleştirme ve operasyonel iş akışı.',
+    focus: 'Sanayi süreç analizi, 3D teknik görselleştirme, 3D baskı ve operasyonel iş akışı.',
+    bio: 'Üretim tesisleri ve B2B işletmeler için saha süreç analizi, 3D ürün modelleme, 3D baskı prototipleme ve mühendislik odaklı teknik sunum çözümlerini yönetir.',
+    socials: {},
   },
   {
+    id: 'zafer-eryilmaz',
     initials: 'ZE',
     name: 'Zafer Eryılmaz',
     discipline: 'Elektrik-Elektronik Mühendisliği',
     university: 'MKÜ',
     city: 'Antakya',
-    focus: 'Donanım uyumu, sensör/IoT izleme panelleri ve saha altyapısı.',
+    focus: 'Elektrik‑elektronik çözümler, donanım uyumu, sensör/IoT izleme panelleri ve saha altyapısı.',
+    bio: 'Satış noktası donanımları, saha sensör entegrasyonları, elektrik‑elektronik prototipleme ve canlı izleme altyapılarının teknik uyumluluğunu üstlenir.',
+    socials: {},
   },
   {
+    id: 'mehmet-eren-kivrak',
     initials: 'MK',
     name: 'Mehmet Eren Kıvrak',
     discipline: 'Yönetim Bilişim Sistemleri',
     university: 'MKÜ',
     city: 'Antakya',
     focus: 'İşletme süreç tasarımı, bilgi sistemleri yönetimi ve dijital dönüşüm koordinasyonu.',
+    bio: 'Kurum içi iş akışları, satış noktası ve çevrim içi kanal koordinasyonu ile dijital dönüşüm projelerinin işletme düzenine sorunsuz oturmasını sağlar.',
+    socials: {},
   },
 ];
 

@@ -1,16 +1,20 @@
-import { Suspense, useLayoutEffect, useRef } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
-import { SOLUTION_PILLARS } from '../data/pillars';
+import { resolveRouteMeta } from '../data/seo';
 
-const pages: Record<string, [string, string]> = {
-  '/': ['Apex Dijital Ajans · Dijitalde fark yaratanlar.', 'Hatay’dan tüm Türkiye’ye marka tasarımı, web, özel yazılım, reklam, otomasyon ve işletme sistemleri.'],
-  '/katalog': ['Hizmet Kataloğu', 'Ajans hizmetlerini ve işletme sistemlerini inceleyin, ihtiyacınıza uygun olanları seçin.'],
-  '/hakkimizda': ['Hakkımızda', 'APEX’in beş kurucusuyla tanışın. İskenderun ve Antakya’dan projelerinizi nasıl yürüttüğümüzü keşfedin.'],
-  '/bilgi-al': ['Bilgi Al', 'Seçtiğiniz hizmetleri ve sorularınızı WhatsApp üzerinden APEX ekibine iletin.'],
-  '/gizlilik': ['KVKK ve Gizlilik', 'Hizmet seçimleriniz ve WhatsApp üzerinden paylaştığınız bilgiler.'],
-};
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
+function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
+  let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -18,12 +22,36 @@ export function Layout() {
   const previousPath = useRef(path);
   const home = path === '/';
 
-  useLayoutEffect(() => {
-    const pillar = SOLUTION_PILLARS.find(item => '/cozumler/' + item.slug === path);
-    const [title, description] = pillar ? [pillar.title, pillar.tagline]
-      : pages[path === '/iletisim' ? '/bilgi-al' : path] ?? ['Sayfa bulunamadı', 'APEX ana sayfasına veya kataloğa dönün.'];
-    document.title = home ? title : title + ' · Apex Dijital Ajans';
-    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+  useIsomorphicLayoutEffect(() => {
+    const meta = resolveRouteMeta(path);
+    document.title = meta.title;
+    upsertMeta('name', 'description', meta.description);
+    upsertMeta('property', 'og:type', meta.ogType);
+    upsertMeta('property', 'og:title', meta.title);
+    upsertMeta('property', 'og:description', meta.description);
+    upsertMeta('property', 'og:url', meta.canonical);
+    upsertMeta('property', 'og:image', meta.ogImage);
+    upsertMeta('name', 'twitter:title', meta.title);
+    upsertMeta('name', 'twitter:description', meta.description);
+    upsertMeta('name', 'twitter:image', meta.ogImage);
+
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+    canonical.href = meta.canonical;
+
+    let ld = document.querySelector<HTMLScriptElement>('script[data-apex-ld="true"]');
+    if (!ld) {
+      ld = document.createElement('script');
+      ld.type = 'application/ld+json';
+      ld.setAttribute('data-apex-ld', 'true');
+      document.head.appendChild(ld);
+    }
+    ld.textContent = JSON.stringify(meta.jsonLd);
+
     if (!window.location.hash) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (previousPath.current !== path) document.getElementById('main-content')?.focus({ preventScroll: true });

@@ -1,11 +1,15 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
 import { CheckIcon as Check } from '@phosphor-icons/react/Check';
+import { EyeIcon as Eye } from '@phosphor-icons/react/Eye';
 import { PlusIcon as Plus } from '@phosphor-icons/react/Plus';
+import { XIcon as X } from '@phosphor-icons/react/X';
 import { useSelection } from '../context/SelectionContext';
 import { AGENCY_SERVICES, SERVICE_CATEGORIES, type AgencyService } from '../data/catalog';
 import { ALL_BUSINESS_SYSTEMS, type BusinessSystemItem } from '../data/systems';
 import type { SolutionPillar } from '../data/pillars';
+import { ApexMark } from './ApexLogo';
 
 type Entry = AgencyService | BusinessSystemItem;
 
@@ -23,41 +27,173 @@ export function serviceGroups(pillar: SolutionPillar) {
   }));
 }
 
+function HardwarePreviewModal({
+  item,
+  selected,
+  onToggle,
+  onClose,
+}: {
+  item: BusinessSystemItem;
+  selected: boolean;
+  onToggle: () => void;
+  onClose: () => void;
+}) {
+  const closeBtn = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeBtn.current?.focus();
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    function onKey(event: KeyboardEvent) {
+      if (event.key === 'Escape') onClose();
+    }
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [onClose]);
+
+  return (
+    <div
+      className="product-modal-backdrop"
+      role="presentation"
+      onClick={event => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+        <div className="product-modal-top">
+          <span className="folio">SATIŞ NOKTASI DONANIMI</span>
+          <button
+            ref={closeBtn}
+            type="button"
+            className="product-modal-close"
+            onClick={onClose}
+            aria-label="Önizlemeyi kapat"
+          >
+            <X aria-hidden />
+          </button>
+        </div>
+
+        <div className="product-modal-media">
+          {item.image ? (
+            <img src={item.image} alt={item.imageAlt ?? item.name} />
+          ) : (
+            <div className="product-placeholder">
+              <ApexMark className="product-placeholder-mark" color="#D4A853" />
+              <span className="folio">ÜRÜN GÖRSELİ ALANI HAZIR</span>
+              <p>Gerçek donanım fotoğrafı eklendiğinde bu pencerede yüksek çözünürlüklü olarak görüntülenecektir.</p>
+            </div>
+          )}
+        </div>
+
+        <div className="product-modal-body">
+          <h3 id="product-modal-title">{item.name}</h3>
+          <p className="detail-copy">{item.process}</p>
+          <ul className="detail-points">
+            {item.deliverables.map(point => (
+              <li key={point}>
+                <Check weight="bold" aria-hidden />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="product-modal-actions">
+            <button type="button" className={selected ? 'btn chosen-batch' : 'btn primary'} onClick={onToggle}>
+              {selected ? (
+                <>Seçimden çıkar <X aria-hidden weight="bold" /></>
+              ) : (
+                <>Seçime ekle <Plus aria-hidden /></>
+              )}
+            </button>
+            <Link to="/bilgi-al" className="text-link" onClick={onClose}>
+              Bilgi Al <ArrowUpRight aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ServiceList({ items }: { items: Entry[] }) {
   const { selectedServiceIds, selectedSystemIds, toggleService, toggleSystem } = useSelection();
+  const [previewItem, setPreviewItem] = useState<BusinessSystemItem | null>(null);
+
   return (
-    <ul className="services">
-      {items.map(item => {
-        const system = 'kind' in item;
-        const selected = (system ? selectedSystemIds : selectedServiceIds).includes(item.id);
-        return (
-          <li key={item.id} className={selected ? 'is-selected' : ''}>
-            <button type="button" aria-pressed={selected} aria-expanded={selected}
-              onClick={() => (system ? toggleSystem : toggleService)(item.id)}>
-              <span><strong>{item.name}</strong><span>{item.summary}</span></span>
-              <span className="pick">
-                {selected ? <Check weight="bold" aria-hidden /> : <Plus aria-hidden />}
-                {selected ? 'Seçildi' : 'Seç'}
-              </span>
-            </button>
-            {selected && (
-              <div className="service-detail">
-                <p className="detail-label">Bu işlemde neler yapıyoruz?</p>
-                <p className="detail-copy">{item.process}</p>
-                <ul className="detail-points">
-                  {item.deliverables.map(point => (
-                    <li key={point}>
-                      <Check weight="bold" aria-hidden />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+    <>
+      <ul className="services">
+        {items.map(item => {
+          const system = 'kind' in item;
+          const isHardware = system && item.kind === 'hardware';
+          const selected = (system ? selectedSystemIds : selectedServiceIds).includes(item.id);
+          return (
+            <li key={item.id} className={selected ? 'is-selected' : ''}>
+              <div className={'service-row' + (isHardware ? ' has-preview' : '')}>
+                <button
+                  type="button"
+                  className="service-main"
+                  aria-pressed={selected}
+                  aria-expanded={selected}
+                  onClick={() => (system ? toggleSystem : toggleService)(item.id)}
+                >
+                  <span>
+                    <strong>{item.name}</strong>
+                    <span>{item.summary}</span>
+                  </span>
+                </button>
+                <div className="service-controls">
+                  {isHardware && (
+                    <button
+                      type="button"
+                      className="preview-btn"
+                      onClick={() => setPreviewItem(item)}
+                      aria-label={item.name + ' ürününü gör'}
+                    >
+                      <Eye aria-hidden />
+                      <span>Ürünü Gör</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className={'pick' + (selected ? ' active' : '')}
+                    aria-pressed={selected}
+                    onClick={() => (system ? toggleSystem : toggleService)(item.id)}
+                  >
+                    {selected ? <Check weight="bold" aria-hidden /> : <Plus aria-hidden />}
+                    {selected ? 'Seçildi' : 'Seç'}
+                  </button>
+                </div>
               </div>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+              {selected && (
+                <div className="service-detail">
+                  <p className="detail-label">Bu işlemde neler yapıyoruz?</p>
+                  <p className="detail-copy">{item.process}</p>
+                  <ul className="detail-points">
+                    {item.deliverables.map(point => (
+                      <li key={point}>
+                        <Check weight="bold" aria-hidden />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
+      {previewItem && (
+        <HardwarePreviewModal
+          item={previewItem}
+          selected={selectedSystemIds.includes(previewItem.id)}
+          onToggle={() => toggleSystem(previewItem.id)}
+          onClose={() => setPreviewItem(null)}
+        />
+      )}
+    </>
   );
 }
 

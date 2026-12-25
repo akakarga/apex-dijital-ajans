@@ -65,7 +65,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortLabel: 'Etkinlik & PR',
     name: 'Etkinlik, Sponsorluk, PR ve Topluluk',
     pillarSlug: 'sosyal-medya-reklam',
-    image: assetUrl('/images/studio-loft.jpg'),
+    image: assetUrl('/images/pr-event-stage.jpg'),
   },
   {
     id: 8,
@@ -79,7 +79,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     shortLabel: 'İnteraktif & 360°',
     name: 'İnteraktif Deneyim, 360° ve Özel Kreatif',
     pillarSlug: 'marka-ve-3d-tasarim',
-    image: assetUrl('/images/arch-obsidian.jpg'),
+    image: assetUrl('/images/interactive-360-space.jpg'),
   },
 ];
 
@@ -758,6 +758,19 @@ export const AGENCY_SERVICES: AgencyService[] = [
       'Farklı ekran oranlarına (16:9 ve 9:16) hazır çıktı seti',
     ],
   },
+  {
+    id: 'brd-fiziki-sadakat',
+    categoryId: 6,
+    name: 'Fiziki Sadakat Kartı',
+    summary: 'NFC, QR veya barkodlu basılı müşteri sadakat ve VIP üye kartı tasarımı ve üretimi.',
+    process:
+      'Kafe, restoran, klinik ve mağazalar için markanızın duruşunu yansıtan PVC, ahşap veya mat kart tasarımlarını NFC/QR/barkod eşleşmesiyle üretime hazır hale getiriyor ve kasa akışınıza bağlıyoruz.',
+    deliverables: [
+      'Marka kimliğine uyumlu ön‑arka baskı ve özel doku tasarımı',
+      'NFC çip, dinamik QR veya barkod seri numarası eşleştirmesi',
+      'Baskı kontrolü ve kasa/sadakat yazılımıyla okutma testi',
+    ],
+  },
 
   // Kategori 7: Etkinlik & PR
   {
@@ -929,6 +942,32 @@ export const AGENCY_SERVICES: AgencyService[] = [
       'Özelleştirilmiş başvuru formu ve belge yükleme akışı',
       'Otomatik ön eleme, puanlama ve durum bilgilendirmesi',
       'İK veya satış yönetimi için düzenli aday değerlendirme paneli',
+    ],
+  },
+  {
+    id: 'ind-3d-baski',
+    categoryId: 8,
+    name: '3D Baskı ve Prototipleme',
+    summary: 'Endüstriyel parça prototipleri, özel aparatlar, mimari maket ve düşük adetli fonksiyonel üretim.',
+    process:
+      'Makine mühendisliği hassasiyetiyle CAD modelinizi baskıya uygun hale getiriyor, kullanım ortamına göre doğru filament veya reçine malzemesini seçip ölçü kontrollü 3D baskı teslim ediyoruz.',
+    deliverables: [
+      'CAD tasarım kontrolü, tolerans ve dayanım optimizasyonu',
+      'PLA, PETG, ABS, TPU veya reçine ile hassas 3D baskı üretimi',
+      'Yüzey temizliği, ölçü kontrolü ve fonksiyonel montaj doğrulaması',
+    ],
+  },
+  {
+    id: 'ind-elektrik-elektronik',
+    categoryId: 8,
+    name: 'Elektrik‑Elektronik Çözümler',
+    summary: 'Sensör entegrasyonu, özel devre/PCB prototipleme, kontrol sistemleri ve saha donanım uyumu.',
+    process:
+      'Atölye, depo ve özel cihaz projelerinde elektrik‑elektronik mühendisliğiyle ihtiyaç analizinden devre ve sensör entegrasyonuna, web/mobil panel haberleşmesinden saha testine kadar uçtan uca çözüm geliştiriyoruz.',
+    deliverables: [
+      'Donanım, sensör ve güç mimarisi teknik analizi',
+      'Özel elektronik kart, kontrol modülü veya saha bağlantı kurulumu',
+      'Yazılım/izleme paneliyle uçtan uca saha doğrulama testi',
     ],
   },
 

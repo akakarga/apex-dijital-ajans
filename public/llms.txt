@@ -1,8 +1,8 @@
 # Apex Dijital Ajans
 
-> Dijitalde fark yaratanlar. Hatay (İskenderun, Antakya) merkezli, İstanbul ve tüm Türkiye geneline hizmet veren çok disiplinli dijital ajans ve işletme teknolojileri ekibi.
+> Dijitalde fark yaratanlar. Hatay (İskenderun, Antakya) merkezli, İstanbul ve tüm Türkiye geneline hizmet veren 360° tam hizmet dijital ajans ve işletme teknolojileri ekibi.
 
-## Kurucu Çekirdek
+## Kurucu Çekirdek (5 Disiplin)
 - Gökhan Demir: Ekonomi (İSTE, İskenderun)
 - Muhammet Türkan: Bilgisayar Mühendisliği (İSTE, İskenderun)
 - Taha Yiğit Kılıç: Makine Mühendisliği (İSTE, İskenderun)
@@ -14,9 +14,22 @@
 - `/cozumler/yapay-zeka-otomasyon`: 7/24 AI WhatsApp/Instagram asistanları, randevu akışları, Mini-CRM ve iş akışı otomasyonları.
 - `/cozumler/ozel-yazilim-mobil`: Bayi, sipariş ve stok web panelleri, iOS/Android mobil uygulamalar ve ERP/API entegrasyonları.
 - `/cozumler/sosyal-medya-reklam`: Sosyal medya yönetimi, video prodüksiyon, Meta/Google Ads ve yerel Haritalar/SEO.
-- `/cozumler/marka-ve-3d-tasarim`: Logo, kurumsal kimlik, ambalaj, sunum, 3D ürün modelleme ve 360° deneyimler.
-- `/cozumler/sanayi-ve-b2b`: Üretim iş emri takibi, teknik 3D katalog, IoT izleme ve B2B ihracat altyapısı.
-- `/cozumler/isletme-sistemleri`: Barkod ve stok, restoran adisyon, kuyumcu, araç kiralama yazılımları ve satış noktası donanımları.
-- `/katalog`: Tüm dijital ajans hizmetleri kataloğu.
-- `/hakkimizda`: Kurucu ekip, çalışma ilkeleri ve 5 adımlı süreç.
+- `/cozumler/marka-ve-3d-tasarim`: Logo, kurumsal kimlik, ambalaj, fiziki sadakat kartı, sunum, 3D ürün modelleme ve 360° deneyimler.
+- `/cozumler/sanayi-ve-b2b`: Üretim iş emri takibi, 3D baskı ve prototipleme, elektrik-elektronik çözümler, teknik 3D katalog, IoT izleme ve B2B ihracat altyapısı.
+- `/cozumler/isletme-sistemleri`: Barkod ve stok, restoran adisyon, kuyumcu, araç kiralama, kiosk yazılımı, dijital sadakat kartı ve satış noktası donanımları.
+
+## Kurumsal ve Çalışmalar
+- `/katalog`: 71 ajans hizmeti ve 20 işletme yazılım/donanım kalemi kataloğu.
+- `/portfoy`: Seçilmiş vaka çalışmaları.
+- `/projeler`: APEX bünyesinde geliştirilen yazılım, donanım ve Ar-Ge projeleri.
+- `/istirakler`: Bağlı girişimler ve iştirakler.
+- `/sponsorlar`: Etkinlik ve proje sponsorları.
+- `/hakkimizda`: 5 kurucu çekirdek, çalışma ilkeleri ve 5 adımlı teslimat süreci.
 - `/bilgi-al`: Seçilen hizmetleri doğrudan WhatsApp (0506 092 84 82) üzerinden iletme ekranı.
+
+## Blog ve Teknik Rehberler (SEO / GEO / AEO)
+- `/blog/kurumsal-web-sitesi-ve-eticaret-altyapisinda-7-teknik-kriter`: Kurumsal web sitesi ve e-ticaret altyapısında hız, mobil dönüşüm ve teknik SEO standartları.
+- `/blog/whatsapp-ve-instagramda-yapay-zeka-asistani-ile-7-24-talep-karsilama`: WhatsApp/Instagram AI asistanları ile 7/24 talep karşılama ve Mini-CRM otomasyonu.
+- `/blog/fiziksel-magaza-pos-barkod-ve-online-stok-entegrasyonu-rehberi`: Fiziksel mağaza POS, barkod, kiosk, sadakat kartı ve çevrim içi stok entegrasyonu.
+- `/blog/sanayi-ve-b2b-isletmelerinde-3d-prototipleme-elektronik-ve-dijital-donusum`: Sanayi ve B2B işletmelerinde 3D baskı, elektrik-elektronik çözümler ve dijital dönüşüm.
+- `/blog/360-derece-marka-kimligi-seo-geo-ve-aeo-gorunurluk-rehberi`: 360° marka kimliği, SEO, GEO ve AEO (AMO) ile arama ve yapay zekâ motorlarında görünürlük.

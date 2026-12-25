@@ -109,8 +109,8 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
         caption: 'Yönetici, saha ekibi ve bayiler için her cihazdan erişilebilir paneller.',
       },
       {
-        src: assetUrl('/images/studio-loft.jpg'),
-        alt: 'Geniş gün ışığı alan mimari tasarım ve mühendislik stüdyosu çalışma masası',
+        src: assetUrl('/images/software-architecture.jpg'),
+        alt: 'Koyu bazalt çalışma masasında sistem akış diyagramı ve mühendislik dizüstü bilgisayarı',
         caption: 'Prototipten canlı sisteme uçtan uca yazılım mühendisliği.',
       },
     ],
@@ -145,8 +145,8 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
         caption: 'Marka diline uyumlu ürün, mekân ve dikey video prodüksiyonu.',
       },
       {
-        src: assetUrl('/images/web-mobile-hands.jpg'),
-        alt: 'Akıllı telefonda marka vitrini ve dijital kampanya deneyimi',
+        src: assetUrl('/images/social-campaign-mobile.jpg'),
+        alt: 'Doğal gün ışığında akıllı telefonda dikey sosyal medya kampanya ızgarası ve sinema lensi',
         caption: 'Doğru hedefleme ve dönüşüm takibiyle yönetilen performans kampanyaları.',
       },
     ],
@@ -176,15 +176,14 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     imageAlt: 'Traverten yüzeyde mat siyah ambalaj kutusu, altın geometrik simge, kâğıt dokuları ve renk kartelaları',
     gallery: [
       {
-        src: assetUrl('/images/arch-obsidian.jpg'),
-        alt: 'Altın akşam ışığı alan monolitik siyah bazalt mimari cephe detayı',
+        src: assetUrl('/images/brand-physical-signage.jpg'),
+        alt: 'Traverten masa üzerinde mat siyah ambalaj kutusu, pamuklu kartvizitler ve altın geometrik prizma',
         caption: 'Mekân, tabela ve fiziksel dünyada ağırlığını hissettiren marka dili.',
-        position: 'center top',
       },
       {
-        src: assetUrl('/images/studio-engineering.jpg'),
-        alt: 'Doğal ışık altında mimari eskiz defteri ve hassas pirinç kumpas',
-        caption: 'Ölçülü tipografi, baskı standardı ve tutarlı kurumsal rehber.',
+        src: assetUrl('/images/interactive-360-space.jpg'),
+        alt: 'Gün ışığı alan traverten galeride 3D obje sergileyen çerçevesiz ekran',
+        caption: 'Ölçülü tipografi, baskı standardı ve 3D interaktif marka deneyimi.',
       },
     ],
     categoryIds: [6, 9],
@@ -213,9 +212,9 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     imageAlt: 'Modern CNC atölyesinde hassas işlenmiş metal parçalar ve teknik üretim ekranı gösteren tablet',
     gallery: [
       {
-        src: assetUrl('/images/software-dark-studio.jpg'),
-        alt: 'Mühendislik masasında canlı üretim ve performans takip ekranları',
-        caption: 'Üretim, vardiya, stok ve sensör verileri için canlı takip ekranları.',
+        src: assetUrl('/images/industry-iot-electronics.jpg'),
+        alt: 'Mühendislik tezgâhında 3D baskı parça, özel elektronik devre kartı, pirinç kumpas ve canlı izleme tableti',
+        caption: '3D baskı prototipleme, elektrik‑elektronik entegrasyon ve canlı izleme ekranları.',
       },
       {
         src: assetUrl('/images/studio-engineering.jpg'),
@@ -249,14 +248,14 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     imageAlt: 'Gün ışığında traverten satış tezgâhında çift ekranlı dokunmatik POS terminali ve termal fiş yazıcısı',
     gallery: [
       {
-        src: assetUrl('/images/web-mobile-hands.jpg'),
-        alt: 'Mobilde dijital vitrin ve QR sipariş akışını kullanan müşteri',
-        caption: 'QR menü, çevrim içi mağaza ve satış noktası birbiriyle uyumlu çalışır.',
+        src: assetUrl('/images/systems-field-setup.jpg'),
+        alt: 'Traverten ve ceviz tezgâhta self‑servis kiosk ekranı ve temassız NFC sadakat kartı',
+        caption: 'Kiosk, sadakat kartı, QR menü ve satış noktası tek düzende çalışır.',
       },
       {
-        src: assetUrl('/images/studio-loft.jpg'),
-        alt: 'Analiz, kurulum planlaması ve saha desteği yürüten modern çalışma alanı',
-        caption: 'Keşiften kuruluma, personel eğitiminden desteğe tek muhatap.',
+        src: assetUrl('/images/web-mobile-hands.jpg'),
+        alt: 'Mobilde dijital vitrin ve çevrim içi sipariş akışını kullanan müşteri',
+        caption: 'Çevrim içi sipariş ve mağaza stoğu keşiften eğitime tek muhatapla yönetilir.',
       },
     ],
     categoryIds: [],

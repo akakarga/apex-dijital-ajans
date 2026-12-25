@@ -7,6 +7,8 @@ export interface BusinessSystemItem {
   summary: string;
   process: string;
   deliverables: string[];
+  image?: string;
+  imageAlt?: string;
 }
 
 export interface SectorBlueprint {
@@ -135,6 +137,32 @@ export const BUSINESS_SOFTWARE_ITEMS: BusinessSystemItem[] = [
       'Süreç analizi ve ekran akış prototipi',
       'Yetki seviyeli özel yazılım geliştirme ve test',
       'Eğitim, devreye alma ve bakım planı',
+    ],
+  },
+  {
+    id: 'sys-sw-kiosk',
+    kind: 'software',
+    name: 'Kiosk Yazılımı',
+    summary: 'Restoran, mağaza ve kurumlar için self‑servis sipariş, sıra alma ve bilgilendirme ekran yazılımı.',
+    process:
+      'Dokunmatik dikey veya masaüstü kiosk ekranlarınız için müşterinin sıra beklemeden ürün seçip sipariş veya talep oluşturabileceği, mutfak ve kasa sisteminizle haberleşen sade kiosk yazılımı kuruyoruz.',
+    deliverables: [
+      'Dokunmatik ekrana özel büyük tipografili self‑servis arayüz',
+      'Mutfak yazıcısı, adisyon, ödeme veya sıra sistemi entegrasyonu',
+      'Uzaktan menü, görsel ve kampanya güncelleme paneli',
+    ],
+  },
+  {
+    id: 'sys-sw-dijital-sadakat',
+    kind: 'software',
+    name: 'Dijital Sadakat Kartı',
+    summary: 'Apple Wallet, Google Wallet ve QR tabanlı puan, damga ve düzenli müşteri ödül sistemi.',
+    process:
+      'Müşterilerinizin uygulama indirme zorunluluğu olmadan telefon cüzdanına veya QR ile erişebileceği markalı sadakat kartını kuruyor, puan kazanımı ve tekrar ziyaret kampanyalarını kasa akışınıza bağlıyoruz.',
+    deliverables: [
+      'Apple Wallet, Google Wallet ve QR uyumlu markalı dijital kart',
+      'Kasa ve personel için hızlı puan/damga okutma ekranı',
+      'Müşteri tekrar ziyaret ve kampanya bildirim raporları',
     ],
   },
 ];

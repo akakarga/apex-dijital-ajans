@@ -8,7 +8,7 @@ export function AboutPage() {
       <section className="about-opener ink">
         <div className="wrap">
           <h1 className="headline">Apex Dijital Ajans<span className="period">.</span></h1>
-          <p>İskenderun ve Antakya’da çalışan beş kurucuyuz. İstanbul ve Türkiye’nin dört bir yanındaki işletmeler için tasarım, yazılım ve saha işlerini birlikte yürütüyoruz.</p>
+          <p>İskenderun ve Antakya merkezli, İstanbul ve tüm Türkiye’ye hizmet veren 360° tam hizmet dijital ajansız. Tasarım, yazılım, reklam ve mühendislik işlerini beş kurucu tek çatı altında yürütüyoruz.</p>
         </div>
         <img fetchPriority="high" src={assetUrl('/images/studio-loft.jpg')} alt="Yüksek pencereli stüdyoda gün ışığı alan uzun çalışma masası" />
       </section>

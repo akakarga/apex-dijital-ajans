@@ -4,8 +4,53 @@ import { ArrowDownIcon as ArrowDown } from '@phosphor-icons/react/ArrowDown';
 import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
 import { SOLUTION_PILLARS } from '../data/pillars';
 import { assetUrl } from '../data/brand';
+import { MARQUEE_PARTNERS } from '../data/ecosystem';
 import { Founders } from '../components/Founders';
 import { Invitation } from '../components/Footer';
+import { ApexMark } from '../components/ApexLogo';
+
+function HeroMarquee() {
+  const track = (duplicate = false) => (
+    <div className="marquee-track" aria-hidden={duplicate || undefined}>
+      {MARQUEE_PARTNERS.map(partner => {
+        const inner = partner.logo ? (
+          <img src={partner.logo} alt={partner.name} className="marquee-logo" />
+        ) : (
+          <span className="marquee-slot">
+            <ApexMark className="marquee-slot-mark" color="currentColor" />
+            <span>{partner.name}</span>
+          </span>
+        );
+
+        if (partner.href && !duplicate) {
+          return (
+            <a key={partner.id} href={partner.href} target="_blank" rel="noopener noreferrer" className="marquee-item">
+              {inner}
+            </a>
+          );
+        }
+        return (
+          <span key={`${partner.id}-${duplicate ? 'dup' : 'main'}`} className="marquee-item">
+            {inner}
+          </span>
+        );
+      })}
+    </div>
+  );
+
+  return (
+    <div className="hero-marquee" aria-label="İştiraklerimiz ve sponsorlarımız">
+      <div className="wrap hero-marquee-bar">
+        <div className="marquee-viewport">
+          <div className="marquee-rail">
+            {track(false)}
+            {track(true)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function Hero() {
   return (
@@ -27,6 +72,7 @@ function Hero() {
           </div>
         </div>
       </div>
+      <HeroMarquee />
     </section>
   );
 }
@@ -47,8 +93,13 @@ function Solutions() {
       <div className="showcase">
         <div className="showcase-list">
           {SOLUTION_PILLARS.map((item, index) => (
-            <Link key={item.slug} className={index === active ? 'selected' : ''} to={'/cozumler/' + item.slug}
-              onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)}>
+            <Link
+              key={item.slug}
+              className={index === active ? 'selected' : ''}
+              to={'/cozumler/' + item.slug}
+              onPointerEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+            >
               <img src={previews[index]} alt="" loading="lazy" />
               <span className="folio" aria-hidden="true">0{index + 1}</span>
               <h3>{item.shortTitle}</h3><ArrowUpRight aria-hidden />
@@ -58,8 +109,13 @@ function Solutions() {
         </div>
         <Link className="showcase-preview" to={'/cozumler/' + selected.slug} tabIndex={-1} aria-hidden="true">
           {SOLUTION_PILLARS.map((item, index) => (
-            <img key={item.slug} alt="" src={previews[index]} loading="lazy"
-              className={index === active ? 'visible' : ''} />
+            <img
+              key={item.slug}
+              alt=""
+              src={previews[index]}
+              loading="lazy"
+              className={index === active ? 'visible' : ''}
+            />
           ))}
           <span key={selected.slug}>{selected.cardNote}</span>
         </Link>
@@ -69,12 +125,27 @@ function Solutions() {
 }
 
 const journey = [
-  { image: 'web-mobile-hands', alt: 'Telefonda ürünleri inceleyen bir müşteri', title: 'Ürün keşfi', slug: 'web-ve-eticaret',
-    body: 'Müşteri, mobil mağazanızda ürününüzü ayrıntılarıyla inceler.' },
-  { image: 'svc-ai', alt: 'Telefonda mesajlaşma ekranı', title: 'İlk temas', slug: 'yapay-zeka-otomasyon',
-    body: 'WhatsApp asistanı soruları yanıtlar, talebi satış ekibinize iletir.' },
-  { image: 'svc-software', alt: 'Tablet ve telefonda işletme yönetimi panelleri', title: 'Sipariş takibi', slug: 'ozel-yazilim-mobil',
-    body: 'Ekibiniz siparişi, stok durumunu ve teslimatı tek panelden izler.' },
+  {
+    image: 'web-mobile-hands',
+    alt: 'Telefonda ürünleri inceleyen bir müşteri',
+    title: 'Ürün keşfi',
+    slug: 'web-ve-eticaret',
+    body: 'Müşteri, mobil mağazanızda ürününüzü ayrıntılarıyla inceler.',
+  },
+  {
+    image: 'svc-ai',
+    alt: 'Telefonda mesajlaşma ekranı',
+    title: 'İlk temas',
+    slug: 'yapay-zeka-otomasyon',
+    body: 'WhatsApp asistanı soruları yanıtlar, talebi satış ekibinize iletir.',
+  },
+  {
+    image: 'svc-software',
+    alt: 'Tablet ve telefonda işletme yönetimi panelleri',
+    title: 'Sipariş takibi',
+    slug: 'ozel-yazilim-mobil',
+    body: 'Ekibiniz siparişi, stok durumunu ve teslimatı tek panelden izler.',
+  },
 ];
 
 function Journey() {

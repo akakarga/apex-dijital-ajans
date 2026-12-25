@@ -39,6 +39,7 @@ export function Footer() {
           <div>
             <Link to="/" aria-label="Apex Dijital Ajans ana sayfa"><ApexLockup /></Link>
             <p>Dijitalde fark yaratanlar<span className="period">.</span></p>
+            <span className="foot-tagline">360° tam hizmet dijital ajans.</span>
             <a className="phone" href={whatsapp} target="_blank" rel="noopener noreferrer">
               <WhatsappLogo aria-hidden /> {WHATSAPP_DISPLAY}
             </a>
@@ -50,11 +51,18 @@ export function Footer() {
             ))}</div>
           </nav>
           <nav aria-label="Alt menü">
-            <h2>Ajans</h2>
-            <Link to="/katalog">Katalog</Link>
-            <Link to="/hakkimizda">Hakkımızda</Link>
-            <Link to="/bilgi-al">Bilgi Al</Link>
-            <Link to="/gizlilik">KVKK ve Gizlilik</Link>
+            <h2>Kurumsal</h2>
+            <div>
+              <Link to="/katalog">Katalog</Link>
+              <Link to="/portfoy">Portföyümüz</Link>
+              <Link to="/projeler">Projelerimiz</Link>
+              <Link to="/blog">Blog</Link>
+              <Link to="/hakkimizda">Hakkımızda</Link>
+              <Link to="/istirakler">İştiraklerimiz</Link>
+              <Link to="/sponsorlar">Sponsorlarımız</Link>
+              <Link to="/bilgi-al">Bilgi Al</Link>
+              <Link to="/gizlilik">KVKK ve Gizlilik</Link>
+            </div>
           </nav>
         </div>
         <div className="colophon">

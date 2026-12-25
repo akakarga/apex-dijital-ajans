@@ -34,35 +34,11 @@ jobs:
       - name: Typecheck
         run: npm run typecheck
 
-      - name: Build for GitHub Pages
+      - name: Build & prerender for GitHub Pages
         env:
           VITE_BASE_PATH: /apex-dijital-ajans/
+          VITE_SITE_URL: https://akakarga.github.io/apex-dijital-ajans
         run: npm run build
-
-      - name: Generate static route entry points and SPA fallback
-        run: |
-          for route in \
-            katalog \
-            hakkimizda \
-            bilgi-al \
-            iletisim \
-            gizlilik \
-            paketler \
-            hizmetler \
-            sistemler \
-            cozumler/web-ve-eticaret \
-            cozumler/yapay-zeka-otomasyon \
-            cozumler/ozel-yazilim-mobil \
-            cozumler/sosyal-medya-reklam \
-            cozumler/marka-ve-3d-tasarim \
-            cozumler/sanayi-ve-b2b \
-            cozumler/isletme-sistemleri
-          do
-            mkdir -p "dist/$route"
-            cp dist/index.html "dist/$route/index.html"
-          done
-          cp dist/index.html dist/404.html
-          touch dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

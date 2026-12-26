@@ -97,7 +97,7 @@ export function BlogPostPage() {
                 )}
                 {section.table && (
                   <div className="blog-table-wrap">
-                    <table className="blog-table">
+                    <table className="blog-table" aria-label={section.heading}>
                       <thead>
                         <tr>
                           {section.table.headers.map(h => <th key={h} scope="col">{h}</th>)}
@@ -107,7 +107,12 @@ export function BlogPostPage() {
                         {section.table.rows.map(row => (
                           <tr key={row[0]}>
                             {row.map((cell, ci) =>
-                              ci === 0 ? <th key={cell} scope="row">{cell}</th> : <td key={cell}>{cell}</td>
+                              ci === 0 ? <th key={ci} scope="row">{cell}</th> : (
+                                <td key={ci}>
+                                  <span className="cell-label" aria-hidden="true">{section.table?.headers[ci]}</span>
+                                  {cell}
+                                </td>
+                              )
                             )}
                           </tr>
                         ))}

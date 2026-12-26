@@ -9,7 +9,8 @@ import { SOLUTION_PILLARS } from '../data/pillars';
 import { assetUrl } from '../data/brand';
 import { ApexLockup } from './ApexLogo';
 
-type MenuKind = 'solutions' | 'work' | 'corporate' | 'mobile' | null;
+type MenuKind = keyof typeof PREVIEW_LINKS | 'mobile' | null;
+type MenuLink = { to: string; label: string; note: string; image: string };
 
 const WORK_LINKS = [
   {
@@ -47,18 +48,58 @@ const CORPORATE_LINKS = [
   },
 ];
 
+const PREVIEW_LINKS = {
+  solutions: SOLUTION_PILLARS.map(item => ({
+    to: '/cozumler/' + item.slug,
+    label: item.shortTitle,
+    note: item.cardNote,
+    image: item.image,
+  })),
+  work: WORK_LINKS,
+  corporate: CORPORATE_LINKS,
+};
+
+function PreviewMenu({ items, pathname }: { items: MenuLink[]; pathname: string }) {
+  const [preview, setPreview] = useState(() => items.find(item => item.to === pathname) ?? items[0]);
+
+  return (
+    <div className="flyout">
+      <div className="wrap menu-grid">
+        <div className="menu-links">
+          {items.map(item => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              data-preview={item === preview}
+              onFocus={() => setPreview(item)}
+              onPointerEnter={() => setPreview(item)}
+            >
+              {item.label}<ArrowUpRight aria-hidden />
+            </NavLink>
+          ))}
+        </div>
+        <figure>
+          <img key={preview.image} src={preview.image} alt="" />
+          <figcaption>
+            {items.map(item => (
+              <span key={item.to} aria-hidden={item !== preview}>{item.note}</span>
+            ))}
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  );
+}
+
 export function Navbar({ home }: { home: boolean }) {
   const [menu, setMenu] = useState<MenuKind>(null);
-  const [solutionPreview, setSolutionPreview] = useState(SOLUTION_PILLARS[0]);
-  const [workPreview, setWorkPreview] = useState(WORK_LINKS[0]);
-  const [corpPreview, setCorpPreview] = useState(CORPORATE_LINKS[0]);
   const header = useRef<HTMLElement>(null);
   const solutionsBtn = useRef<HTMLButtonElement>(null);
   const workBtn = useRef<HTMLButtonElement>(null);
   const corpBtn = useRef<HTMLButtonElement>(null);
   const mobileBtn = useRef<HTMLButtonElement>(null);
   const { totalCount } = useSelection();
-  const { pathname } = useLocation();
+  const pathname = useLocation().pathname.replace(/\/+$/, '') || '/';
 
   const inSolutions = pathname.startsWith('/cozumler/') && pathname !== '/cozumler/isletme-sistemleri';
   const inWork = pathname === '/portfoy' || pathname === '/projeler';
@@ -94,17 +135,6 @@ export function Navbar({ home }: { home: boolean }) {
       document.removeEventListener('keydown', escape);
     };
   }, [menu]);
-
-  const solutionLinks = SOLUTION_PILLARS.map(item => (
-    <NavLink
-      key={item.slug}
-      to={'/cozumler/' + item.slug}
-      onFocus={() => setSolutionPreview(item)}
-      onPointerEnter={() => setSolutionPreview(item)}
-    >
-      {item.shortTitle}<ArrowUpRight aria-hidden />
-    </NavLink>
-  ));
 
   return (
     <header
@@ -149,62 +179,8 @@ export function Navbar({ home }: { home: boolean }) {
           </button>
         </nav>
 
-        {menu === 'solutions' && (
-          <div className="flyout">
-            <div className="wrap menu-grid">
-              <div className="menu-links">{solutionLinks}</div>
-              <figure>
-                <img key={solutionPreview.image} src={solutionPreview.image} alt="" />
-                <figcaption>{solutionPreview.cardNote}</figcaption>
-              </figure>
-            </div>
-          </div>
-        )}
-
-        {menu === 'work' && (
-          <div className="flyout">
-            <div className="wrap menu-grid">
-              <div className="menu-links">
-                {WORK_LINKS.map(item => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    onFocus={() => setWorkPreview(item)}
-                    onPointerEnter={() => setWorkPreview(item)}
-                  >
-                    {item.label}<ArrowUpRight aria-hidden />
-                  </NavLink>
-                ))}
-              </div>
-              <figure>
-                <img key={workPreview.image} src={workPreview.image} alt="" />
-                <figcaption>{workPreview.note}</figcaption>
-              </figure>
-            </div>
-          </div>
-        )}
-
-        {menu === 'corporate' && (
-          <div className="flyout">
-            <div className="wrap menu-grid">
-              <div className="menu-links">
-                {CORPORATE_LINKS.map(item => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    onFocus={() => setCorpPreview(item)}
-                    onPointerEnter={() => setCorpPreview(item)}
-                  >
-                    {item.label}<ArrowUpRight aria-hidden />
-                  </NavLink>
-                ))}
-              </div>
-              <figure>
-                <img key={corpPreview.image} src={corpPreview.image} alt="" />
-                <figcaption>{corpPreview.note}</figcaption>
-              </figure>
-            </div>
-          </div>
+        {menu && menu !== 'mobile' && (
+          <PreviewMenu key={menu} items={PREVIEW_LINKS[menu]} pathname={pathname} />
         )}
 
         <div className="nav-actions">
@@ -240,7 +216,11 @@ export function Navbar({ home }: { home: boolean }) {
                 <NavLink to="/sponsorlar">Sponsorlarımız<ArrowUpRight aria-hidden /></NavLink>
               </div>
               <h2>Çözümler</h2>
-              <div className="menu-links">{solutionLinks}</div>
+              <div className="menu-links">
+                {PREVIEW_LINKS.solutions.map(item => (
+                  <NavLink key={item.to} to={item.to}>{item.label}<ArrowUpRight aria-hidden /></NavLink>
+                ))}
+              </div>
             </div>
           </nav>
         )}

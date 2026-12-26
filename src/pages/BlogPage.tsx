@@ -9,8 +9,21 @@ import { Invitation } from '../components/Footer';
 const CATEGORIES = ['Tümü', ...Array.from(new Set(BLOG_POSTS.map(post => post.category)))];
 
 function normalize(value: string) {
-  return value.toLocaleLowerCase('tr').replaceAll('ı', 'i').normalize('NFD').replace(/\p{M}/gu, '');
+  return value.toLocaleLowerCase('tr').replaceAll('ı', 'i').normalize('NFD')
+    .replace(/\p{M}/gu, '').replace(/[\s\p{Pd}]+/gu, ' ').trim();
 }
+
+const articles = BLOG_POSTS.map(post => ({
+  post,
+  terms: [
+    post.title, post.excerpt, post.directAnswer, post.category, post.authorName, ...post.keywords,
+    ...post.sections.flatMap(section => [
+      section.heading, ...section.paragraphs, ...(section.bullets ?? []),
+      ...(section.table?.headers ?? []), ...(section.table?.rows.flat() ?? []),
+    ]),
+    ...post.faqs.flatMap(faq => [faq.question, faq.answer]),
+  ].map(normalize),
+}));
 
 function formatDate(iso: string) {
   const [year, month, day] = iso.split('-');
@@ -21,15 +34,11 @@ function formatDate(iso: string) {
 export function BlogPage() {
   const [category, setCategory] = useState('Tümü');
   const [query, setQuery] = useState('');
-  const term = normalize(query.trim());
-
-  const filtered = BLOG_POSTS.filter(post => {
-    const matchesCat = category === 'Tümü' || post.category === category;
-    if (!matchesCat) return false;
-    if (!term) return true;
-    return [post.title, post.excerpt, post.directAnswer, post.category, post.authorName, ...post.keywords]
-      .some(field => normalize(field).includes(term));
-  });
+  const term = normalize(query);
+  const filtered = articles
+    .filter(({ post, terms }) => (category === 'Tümü' || post.category === category)
+      && (!term || terms.some(field => field.includes(term))))
+    .map(({ post }) => post);
 
   return (
     <>

@@ -38,38 +38,41 @@ function HardwarePreviewModal({
   onToggle: () => void;
   onClose: () => void;
 }) {
-  const closeBtn = useRef<HTMLButtonElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    closeBtn.current?.focus();
+    const element = dialog.current!;
     const prevOverflow = document.body.style.overflow;
+    element.showModal();
     document.body.style.overflow = 'hidden';
-    function onKey(event: KeyboardEvent) {
-      if (event.key === 'Escape') onClose();
-    }
-    document.addEventListener('keydown', onKey);
     return () => {
+      element.close();
       document.body.style.overflow = prevOverflow;
-      document.removeEventListener('keydown', onKey);
     };
-  }, [onClose]);
+  }, []);
+
+  function close() {
+    dialog.current?.close();
+    onClose();
+  }
 
   return (
-    <div
+    <dialog
+      ref={dialog}
       className="product-modal-backdrop"
-      role="presentation"
+      aria-labelledby="product-modal-title"
+      onCancel={close}
       onClick={event => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) close();
       }}
     >
-      <div className="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+      <div className="product-modal">
         <div className="product-modal-top">
           <span className="folio">SATIŞ NOKTASI DONANIMI</span>
           <button
-            ref={closeBtn}
             type="button"
             className="product-modal-close"
-            onClick={onClose}
+            onClick={close}
             aria-label="Önizlemeyi kapat"
           >
             <X aria-hidden />
@@ -82,8 +85,8 @@ function HardwarePreviewModal({
           ) : (
             <div className="product-placeholder">
               <ApexMark className="product-placeholder-mark" color="#D4A853" />
-              <span className="folio">ÜRÜN GÖRSELİ ALANI HAZIR</span>
-              <p>Gerçek donanım fotoğrafı eklendiğinde bu pencerede yüksek çözünürlüklü olarak görüntülenecektir.</p>
+              <span className="folio">ÜRÜN GÖRSELİ</span>
+              <p>Bu ürünün fotoğrafı henüz eklenmedi.</p>
             </div>
           )}
         </div>
@@ -107,13 +110,13 @@ function HardwarePreviewModal({
                 <>Seçime ekle <Plus aria-hidden /></>
               )}
             </button>
-            <Link to="/bilgi-al" className="text-link" onClick={onClose}>
+            <Link to="/bilgi-al" className="text-link" onClick={close}>
               Bilgi Al <ArrowUpRight aria-hidden />
             </Link>
           </div>
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 

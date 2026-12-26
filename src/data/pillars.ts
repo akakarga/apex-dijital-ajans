@@ -219,7 +219,7 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
       {
         src: assetUrl('/images/studio-engineering.jpg'),
         alt: 'Teknik çizim defteri ve hassas ölçüm aletleriyle çalışma alanı',
-        caption: 'Saha dilini bilen mühendis çekirdekle gerçekçi dijital dönüşüm.',
+        caption: 'Teknik çizimleri ve ölçüm verilerini üretim ekibinin iş akışına göre düzenliyoruz.',
       },
     ],
     categoryIds: [8],
@@ -242,8 +242,8 @@ export const SOLUTION_PILLARS: SolutionPillar[] = [
     slug: 'isletme-sistemleri',
     shortTitle: 'İşletme Sistemleri',
     title: 'İşletme Sistemleri ve Satış Noktası Donanımı',
-    tagline: 'Müşterinizin sizi bulduğu andan kasadaki fişe ve anlık stok düşümüne kadar tek düzen.',
-    cardNote: 'Barkod ve stok, restoran adisyon, kuyumcu ve filo yazılımları ile POS donanım kurulumları.',
+    tagline: 'Kasada satış tamamlandığında fiş kesilir ve stok kaydı aynı anda güncellenir.',
+    cardNote: 'Barkod ve stok takibi, restoran adisyon sistemi, kuyumcu ve filo yazılımları, POS donanımı kurulumu.',
     image: assetUrl('/images/commerce-bridge.jpg'),
     imageAlt: 'Gün ışığında traverten satış tezgâhında çift ekranlı dokunmatik POS terminali ve termal fiş yazıcısı',
     gallery: [

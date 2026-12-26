@@ -141,7 +141,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         heading: 'Klasik butonlu bot ile akıllı AI iş akışı arasındaki fark',
         paragraphs: [
-          'Müşteriler “1’e basın, 2’ye basın” menülerinden hızla sıkılır. Kontrollü bilgi tabanına bağlı yapay zekâ akışları ise doğal Türkçe konuşur ve sınır dışına çıkmaz:',
+          'Menülü bot müşteriyi önceden tanımlanmış seçeneklere yönlendirir. Yapay zekâ asistanı ise müşterinin kendi sözleriyle sorduğu soruyu işletmenin onayladığı bilgilerden yararlanarak yanıtlayabilir.',
         ],
         table: {
           headers: ['Özellik', 'Klasik Menü Botu', 'Kontrollü AI Asistan + CRM'],
@@ -169,7 +169,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         question: 'Yapay zekâ asistanı müşteriye yanlış fiyat veya uydurma söz verir mi?',
         answer:
-          'Hayır. Sistem yalnızca işletmenizin onayladığı sabit bilgi kaynaklarıyla sınırlandırılır; fiyat, özel indirim veya istisnai teknik sorularda tahmin yürütmek yerine görüşmeyi özetleyerek ekibinize aktarır.',
+          'Asistan hata yapabilir. Bu riski azaltmak için yanıtlarında kullanacağı bilgileri işletmenizin onayladığı kaynaklarla sınırlarız. Fiyat, özel indirim ve istisnai teknik talepleri ekibinizin onayına yönlendiririz.',
       },
       {
         question: 'Mevcut WhatsApp hattımız veya Instagram hesabımız değişir mi?',

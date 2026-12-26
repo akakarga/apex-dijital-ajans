@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Link, NavLink, useParams, useSearchParams } from 'react-router-dom';
 import { CaretDownIcon as CaretDown } from '@phosphor-icons/react/CaretDown';
 import { ArrowDownIcon as ArrowDown } from '@phosphor-icons/react/ArrowDown';
@@ -11,10 +11,18 @@ import { NotFoundPage } from './NotFoundPage';
 import { SelectionDock, ServiceList, serviceGroups } from '../components/Services';
 import { BusinessSystems } from '../components/BusinessSystems';
 
+// The pre-rendered HTML has no query string. Match its first group during
+// hydration, then use the router's current selection, including on SPA visits.
+const subscribe = () => () => {};
+const browserSnapshot = () => true;
+const staticSnapshot = () => false;
+
 function Scope({ pillar }: { pillar: SolutionPillar }) {
   const groups = serviceGroups(pillar);
   const [params, setParams] = useSearchParams();
-  const group = groups.find(item => item.key === params.get('grup')) ?? groups[0];
+  const hydrated = useSyncExternalStore(subscribe, browserSnapshot, staticSnapshot);
+  const activeKey = hydrated ? params.get('grup') : null;
+  const group = groups.find(item => item.key === activeKey) ?? groups[0];
 
   function selectGroup(key: string) {
     const next = new URLSearchParams(params);

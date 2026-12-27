@@ -2,51 +2,60 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowDownIcon as ArrowDown } from '@phosphor-icons/react/ArrowDown';
 import { ArrowUpRightIcon as ArrowUpRight } from '@phosphor-icons/react/ArrowUpRight';
+import { PauseIcon } from '@phosphor-icons/react/Pause';
+import { PlayIcon } from '@phosphor-icons/react/Play';
 import { SOLUTION_PILLARS } from '../data/pillars';
 import { assetUrl } from '../data/brand';
 import { MARQUEE_PARTNERS } from '../data/ecosystem';
 import { Founders } from '../components/Founders';
 import { Invitation } from '../components/Footer';
-import { ApexMark } from '../components/ApexLogo';
+import { DualLogo } from '../components/DualLogo';
 
 function HeroMarquee() {
-  const track = (duplicate = false) => (
-    <div className="marquee-track" aria-hidden={duplicate || undefined}>
-      {MARQUEE_PARTNERS.map(partner => {
-        const inner = partner.logo ? (
-          <img src={partner.logo} alt={partner.name} className="marquee-logo" />
-        ) : (
-          <span className="marquee-slot">
-            <ApexMark className="marquee-slot-mark" color="currentColor" />
-            <span>{partner.name}</span>
-          </span>
-        );
-
-        if (partner.href && !duplicate) {
-          return (
-            <a key={partner.id} href={partner.href} target="_blank" rel="noopener noreferrer" className="marquee-item">
-              {inner}
-            </a>
-          );
-        }
-        return (
-          <span key={`${partner.id}-${duplicate ? 'dup' : 'main'}`} className="marquee-item">
-            {inner}
-          </span>
-        );
-      })}
-    </div>
-  );
+  const [paused, setPaused] = useState(false);
 
   return (
-    <div className="hero-marquee" aria-label="İştiraklerimiz ve sponsorlarımız">
+    <div className="hero-marquee" role="group" aria-label="İştiraklerimiz, portföyümüz ve sponsorlarımız">
       <div className="wrap hero-marquee-bar">
         <div className="marquee-viewport">
-          <div className="marquee-rail">
-            {track(false)}
-            {track(true)}
+          <div className="marquee-rail" data-paused={paused}>
+            {[0, 1].map(copy => (
+              <div key={copy} className="marquee-track" aria-hidden={copy !== 0 || undefined}>
+                {MARQUEE_PARTNERS.map(partner => {
+                  const page =
+                    partner.kind === 'Sponsor'
+                      ? 'sponsorlar'
+                      : partner.kind === 'Portföy'
+                        ? 'portfoy'
+                        : 'istirakler';
+                  return (
+                    <Link
+                      key={partner.id}
+                      className="marquee-item"
+                      to={`/${page}#${partner.id}`}
+                      tabIndex={copy === 0 ? 0 : -1}
+                      onFocus={({ currentTarget }) => {
+                        if (currentTarget.matches(':focus-visible')) {
+                          currentTarget.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'instant' });
+                        }
+                      }}
+                    >
+                      <DualLogo marquee logo={partner} width={partner.width} alt={partner.name} />
+                    </Link>
+                  );
+                })}
+              </div>
+            ))}
           </div>
         </div>
+        <button
+          className="marquee-toggle"
+          type="button"
+          aria-label={paused ? 'Logo akışını sürdür' : 'Logo akışını durdur'}
+          onClick={() => setPaused(!paused)}
+        >
+          {paused ? <PlayIcon aria-hidden /> : <PauseIcon aria-hidden />}
+        </button>
       </div>
     </div>
   );

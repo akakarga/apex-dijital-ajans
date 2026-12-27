@@ -16,13 +16,13 @@ const WORK_LINKS = [
   {
     to: '/portfoy',
     label: 'Portföyümüz',
-    note: 'Yayın izni alınmış marka, web, yazılım ve saha vaka çalışmaları.',
+    note: 'APEX üretimleri ile ZAK Yazılım, Sanaltur360 ve Robotik Kütüphanem saha çalışmaları.',
     image: assetUrl('/images/brand-physical-signage.jpg'),
   },
   {
     to: '/projeler',
     label: 'Projelerimiz',
-    note: 'APEX bünyesinde geliştirilen yazılım, 3D prototip, donanım ve ürün projeleri.',
+    note: 'Ekibimizin yazılım, yapay zekâ, veri bilimi, donanım ve oyun projeleri.',
     image: assetUrl('/images/software-architecture.jpg'),
   },
 ];
@@ -37,13 +37,13 @@ const CORPORATE_LINKS = [
   {
     to: '/istirakler',
     label: 'İştiraklerimiz',
-    note: 'APEX çatısı altındaki bağlı girişimler ve ortak proje alanları.',
+    note: 'İşletme yazılımları, 360° sanal tur, 3D baskı ve girişimcilik alanındaki iştiraklerimiz.',
     image: assetUrl('/images/pr-event-stage.jpg'),
   },
   {
     to: '/sponsorlar',
     label: 'Sponsorlarımız',
-    note: 'Etkinlik, topluluk ve teknoloji projelerimize destek veren iş ortakları.',
+    note: 'Akademik, girişimcilik ve yerel teknoloji ekosistemimize destek veren kurum ve platformlar.',
     image: assetUrl('/images/blog-editorial-desk.jpg'),
   },
 ];

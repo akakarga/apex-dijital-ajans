@@ -52,7 +52,11 @@ export function Layout() {
     }
     ld.textContent = JSON.stringify(meta.jsonLd);
 
-    if (!window.location.hash) {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && previousPath.current !== path) {
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      target.focus({ preventScroll: true });
+    } else if (!window.location.hash) {
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (previousPath.current !== path) document.getElementById('main-content')?.focus({ preventScroll: true });
     }

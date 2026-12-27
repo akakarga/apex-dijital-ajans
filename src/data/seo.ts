@@ -74,19 +74,19 @@ const STATIC_PAGES: Record<string, [string, string]> = {
   ],
   '/portfoy': [
     'Portföyümüz · Apex Dijital Ajans',
-    'Apex Dijital Ajans’ın marka, web, e-ticaret, yazılım, sanayi ve işletme sistemleri vaka çalışmaları vitrini.',
+    'Apex Dijital Ajans’ın EVA Bayan Kuaförü üretimi ile ZAK Yazılım, Sanaltur360 ve Robotik Kütüphanem ortak saha ve prototip çalışmaları.',
   ],
   '/projeler': [
     'Projelerimiz · Apex Dijital Ajans',
-    'APEX bünyesinde geliştirilen yazılım, yapay zekâ, 3D prototip, donanım ve sadakat sistemi projeleri.',
+    'APEX ekibinin web, mobil, otomasyon, yapay zekâ, veri bilimi, donanım ve oyun projelerini kategoriye göre inceleyin.',
   ],
   '/istirakler': [
     'İştiraklerimiz · Apex Dijital Ajans',
-    'Apex Dijital Ajans çatısı altındaki iştirakler, girişimler ve ortak çalışma alanları.',
+    'ZAK Yazılım, Sanaltur360, Robotik Kütüphanem ve Aspire Türkiye Alumni Hub: APEX’in çözüm ve girişimcilik iştirakleri.',
   ],
   '/sponsorlar': [
     'Sponsorlarımız · Apex Dijital Ajans',
-    'APEX projelerine, etkinliklerine ve teknoloji topluluğuna destek veren sponsor ve iş ortakları.',
+    'İskenderun Teknik Üniversitesi, Hatay MKÜ, Aspire Leaders ve Bizden Söyle: APEX projelerine destek veren kurum ve platformlar.',
   ],
   '/blog': [
     'Blog ve Rehberler · Apex Dijital Ajans',

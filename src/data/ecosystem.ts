@@ -1,218 +1,398 @@
-export type MarqueePartnerKind = 'İştirak' | 'Sponsor' | 'İş Ortağı';
+import { assetUrl } from './brand';
 
-export interface MarqueePartner {
+export interface LogoPair {
+  logoMono: string;
+  logoColor: string;
+}
+
+interface LogoItem extends LogoPair {
   id: string;
+  placeholder: false;
+}
+
+export interface MarqueePartner extends LogoItem {
   name: string;
-  kind: MarqueePartnerKind;
-  logo?: string;
-  href?: string;
-  placeholder?: boolean;
+  kind: 'İştirak' | 'Sponsor' | 'Portföy';
+  width: number;
+}
+
+export interface PartnerItem extends LogoItem {
+  name: string;
+  field: string;
+  about: string;
+  highlights: string[];
+  websiteUrl: string;
+  portfolioHref?: string;
+  portfolioLabel?: string;
+}
+
+export interface AgencyProject extends LogoItem {
+  title: string;
+  category: string;
+  summary: string;
+  publicRepoUrl?: string;
 }
 
 export interface PortfolioCase {
   id: string;
   title: string;
+  source: string;
   sector: string;
   category: string;
-  year: string;
   summary: string;
   deliverables: string[];
-  image?: string;
-  href?: string;
-  placeholder?: boolean;
+  image: string;
+  imageAlt: string;
+  href: string;
+  hrefLabel: string;
+  internalTo?: string;
+  internalLabel?: string;
 }
 
-export interface AgencyProject {
-  id: string;
-  title: string;
-  stage: 'Aktif Geliştirme' | 'Yayında' | 'Ar-Ge & Ürün' | 'Hazırlık';
-  discipline: string;
-  summary: string;
-  highlights: string[];
-  image?: string;
-  placeholder?: boolean;
+function logos(id: string, format: 'cards' | 'marquee'): LogoItem {
+  return {
+    id,
+    placeholder: false,
+    logoMono: assetUrl(`/images/ecosystem/${format}/mono/${id}.png`),
+    logoColor: assetUrl(`/images/ecosystem/${format}/color/${id}.png`),
+  };
 }
 
-export interface AffiliateItem {
-  id: string;
-  name: string;
-  field: string;
-  summary: string;
-  logo?: string;
-  href?: string;
-  placeholder?: boolean;
-}
-
-export interface SponsorItem {
-  id: string;
-  name: string;
-  tier: string;
-  summary: string;
-  logo?: string;
-  href?: string;
-  placeholder?: boolean;
-}
-
-/**
- * Ana sayfa hero altındaki kayan logo şeridi.
- * Gerçek SVG/PNG logoları public/images/partners/ altına eklediğinizde
- * name, logo ve placeholder: false alanlarını doldurmanız yeterlidir.
- */
+// The normalized marquee images share a 160px height. Reserve their width before loading.
 export const MARQUEE_PARTNERS: MarqueePartner[] = [
-  { id: 'slot-01', name: 'İştirak 01', kind: 'İştirak', placeholder: true },
-  { id: 'slot-02', name: 'Sponsor 01', kind: 'Sponsor', placeholder: true },
-  { id: 'slot-03', name: 'İştirak 02', kind: 'İştirak', placeholder: true },
-  { id: 'slot-04', name: 'Sponsor 02', kind: 'Sponsor', placeholder: true },
-  { id: 'slot-05', name: 'İş Ortağı 01', kind: 'İş Ortağı', placeholder: true },
-  { id: 'slot-06', name: 'Sponsor 03', kind: 'Sponsor', placeholder: true },
-  { id: 'slot-07', name: 'İştirak 03', kind: 'İştirak', placeholder: true },
-  { id: 'slot-08', name: 'Sponsor 04', kind: 'Sponsor', placeholder: true },
+  { ...logos('iste', 'marquee'), name: 'İskenderun Teknik Üniversitesi', kind: 'Sponsor', width: 377 },
+  { ...logos('eva-bayan-kuaforu', 'marquee'), name: 'EVA Bayan Kuaförü', kind: 'Portföy', width: 147 },
+  { ...logos('aspire-leaders', 'marquee'), name: 'Aspire Leaders', kind: 'Sponsor', width: 301 },
+  { ...logos('hatay-mku', 'marquee'), name: 'Hatay Mustafa Kemal Üniversitesi', kind: 'Sponsor', width: 162 },
+  { ...logos('aspire-turkiye', 'marquee'), name: 'Aspire Türkiye Alumni Hub', kind: 'İştirak', width: 384 },
+  { ...logos('robotik-kutuphanem', 'marquee'), name: 'Robotik Kütüphanem', kind: 'İştirak', width: 162 },
+  { ...logos('bizden-soyle', 'marquee'), name: 'Bizden Söyle', kind: 'Sponsor', width: 162 },
+  { ...logos('sanal360tur-hatay', 'marquee'), name: 'Sanaltur360', kind: 'İştirak', width: 257 },
+  { ...logos('zak-yazilim', 'marquee'), name: 'ZAK Yazılım', kind: 'İştirak', width: 249 },
 ];
 
-/**
- * /portfoy — Yayın izni alınmış vaka çalışmaları.
- * Gerçek projeler eklendiğinde placeholder: false yapılarak canlı vaka kartına dönüşür.
- */
-export const PORTFOLIO_CASES: PortfolioCase[] = [
+export const AFFILIATE_ITEMS: PartnerItem[] = [
   {
-    id: 'case-slot-01',
-    title: 'Kurumsal Web & E‑Ticaret Vaka Yuvası 01',
-    sector: 'Perakende & E‑Ticaret',
-    category: 'Web & E‑Ticaret',
-    year: 'Taslak Yuva',
-    summary:
-      'Yayın onayı tamamlanan ilk kurumsal web veya e‑ticaret vaka çalışması; ekran görüntüleri, mimari kapsam ve ölçülebilir sonuçlarıyla bu alana eklenecektir.',
-    deliverables: ['Özel arayüz ve hız mimarisi', 'Mobil dönüşüm ve WhatsApp akışı', 'Canlı yayın ve ölçümleme'],
-    placeholder: true,
+    ...logos('zak-yazilim', 'cards'),
+    name: 'ZAK Yazılım',
+    field: 'İşletme Yazılımları & Saha Sistemleri',
+    about:
+      '2018’den beri Hatay İskenderun merkezli olarak işletmelerin satış noktası ve saha operasyonlarını dijitalleştiren yazılım ve donanım çözüm ortağıdır. Barkod ve stok yönetiminden restoran adisyon ve kuyumculuk sistemlerine, dokunmatik POS terminallerinden yazarkasa ve terazi kurulumlarına kadar uçtan uca altyapı sunar; Hatay, Adana ve KKTC genelinde 81 aktif işletmede çalışmaktadır.',
+    highlights: [
+      'Market, mağaza ve şarküteriler için hızlı barkodlu satış ve anlık stok takibi',
+      'Restoran ve kafelerde masa planı, mutfak yazıcısı, adisyon ve paket servis düzeni',
+      'Kuyumculuk gramaj/işçilik takibi ile araç kiralama filo yönetim yazılımları',
+      'Dokunmatik POS, barkod okuyucu, online terazi ve yerinde saha kurulum desteği',
+    ],
+    websiteUrl: 'https://zakyazilim.com/index.php',
+    portfolioHref: '/portfoy#zak-saha-sistemleri',
+    portfolioLabel: 'Portföy çalışmasını gör',
   },
   {
-    id: 'case-slot-02',
-    title: 'Marka Kimliği & 3D Uygulama Vaka Yuvası 02',
-    sector: 'Marka & Üretim',
-    category: 'Marka & 3D Tasarım',
-    year: 'Taslak Yuva',
-    summary:
-      'Logo, kurumsal rehber, ambalaj veya 3D ürün görselleştirme projelerinin önce/sonra sunumu ve gerçek uygulama fotoğrafları bu yuvaya yerleştirilecektir.',
-    deliverables: ['Kurumsal kimlik ve marka rehberi', 'Ambalaj, baskı ve fiziki sadakat kartı', '3D ürün ve mekân görselleştirme'],
-    placeholder: true,
+    ...logos('sanal360tur-hatay', 'cards'),
+    name: 'Sanaltur360',
+    field: '360° Sanal Tur & Dijital İkiz',
+    about:
+      'Otel, restoran, mağaza, showroom ve sağlık kliniklerini yüksek çözünürlüklü 360° sanal turlara ve etkileşimli dijital ikizlere dönüştüren görsel teknoloji iştirakidir. Google Haritalar, Street View, Apple Maps ve Tripadvisor konum entegrasyonlarıyla işletmelerin harita görünürlüğünü ve çevrim içi mekân etkileşimini güçlendirir.',
+    highlights: [
+      'Mobil ve VR uyumlu, yüksek çözünürlüklü 360° panoramik mekân çekimleri',
+      'Google Street View, Google Maps, Apple Maps ve Tripadvisor konum kaydı',
+      'Tıklanabilir bilgi noktaları (infospot), dijital ikiz ve web sitesi gömme altyapısı',
+      'Konaklama, yeme-içme, perakende ve sağlıkta 250+ tamamlanmış proje',
+    ],
+    websiteUrl: 'https://www.sanaltur360.com/',
+    portfolioHref: '/portfoy#sanaltur360-mekanlar',
+    portfolioLabel: 'Portföy çalışmasını gör',
   },
   {
-    id: 'case-slot-03',
-    title: 'Yapay Zekâ & İşletme Sistemi Vaka Yuvası 03',
-    sector: 'Hizmet & Saha Operasyonu',
-    category: 'İşletme Sistemleri',
-    year: 'Taslak Yuva',
-    summary:
-      'WhatsApp otomasyonu, kiosk yazılımı veya satış noktası POS/barkod kurulumuna ait gerçek saha çalışması ve iş akışı özeti bu alana eklenecektir.',
-    deliverables: ['Kasa, stok ve çevrim içi entegrasyon', '7/24 AI talep karşılama akışı', 'Ekip eğitimi ve saha devri'],
-    placeholder: true,
+    ...logos('robotik-kutuphanem', 'cards'),
+    name: 'Robotik Kütüphanem',
+    field: '3D Baskı, Robotik & Donanım Atölyesi',
+    about:
+      'Üniversite mühendislik öğrencilerinin kurduğu; 3D baskı üretimi, gömülü sistem prototipleme ve açık erişimli robotik eğitim içeriklerini bir araya getiren donanım ve atölye iştirakidir. Kişiselleştirilebilir 3D Atölyesi, 1.100’den fazla uygulamalı donanım projesi ve tarayıcı tabanlı Devre Laboratuvarı ile APEX’in 3D baskı ve prototip süreçlerine üretim gücü sağlar.',
+    highlights: [
+      'İsimlik, tabela, pano, prototip parça ve çok renkli PLA 3D baskı üretimi',
+      'Arduino Uno/Nano, ESP32, Raspberry Pi ve Python’da 1.100+ devre ve kod arşivi',
+      'Tarayıcıda çalışan etkileşimli Devre Laboratuvarı ve Kartlı Devre Stüdyosu',
+      '13 TEKNOFEST kaptanlığı, TÜBİTAK 4006 ve İHA-1 sertifikalı mühendislik deneyimi',
+    ],
+    websiteUrl: 'https://www.xn--robotikktphanem-6vbb.com/',
+    portfolioHref: '/portfoy#robotik-kutuphanem-3d',
+    portfolioLabel: 'Portföy çalışmasını gör',
   },
   {
-    id: 'case-slot-04',
-    title: 'Sanayi, Mühendislik & B2B Vaka Yuvası 04',
-    sector: 'Sanayi & İhracat',
-    category: 'Sanayi & B2B',
-    year: 'Taslak Yuva',
-    summary:
-      'Çok dilli teknik katalog, üretim takip paneli, 3D prototipleme veya elektrik-elektronik saha izleme projesinin gerçek çıktıları bu alana eklenecektir.',
-    deliverables: ['Üretim ve iş emri takip ekranı', 'Çok dilli B2B teknik ürün kataloğu', 'Sensör/elektronik entegrasyon'],
-    placeholder: true,
+    ...logos('aspire-turkiye', 'cards'),
+    name: 'Aspire Türkiye Alumni Hub',
+    field: 'Girişimcilik & Mezun Ekosistemi',
+    about:
+      'Türkiye’deki Aspire programı mezunları tarafından gönüllülük esasıyla yürütülen girişimcilik ve fırsat altyapısıdır. İlk nesil üniversiteliler ve üreticiler için burs, fon, staj ve kuluçka bilgilerini açık, takip edilebilir yollara dönüştürür; beş tematik laboratuvar üzerinden fikir aşamasından prototipe geçişi destekler.',
+    highlights: [
+      'Opportunity Lab: burs, fellowship, staj ve uluslararası çağrıların açık derlemesi',
+      'Build Lab: first-gen kuluçka programı, problem atölyeleri ve akran incelemesi',
+      'Funding & Resource Lab: AB proje yazımı ve uluslararası fon okuryazarlığı',
+      'Research-to-Action & Field Lab: saha pilotları, peer matching ve açık rehberler',
+    ],
+    websiteUrl: 'https://aspirehubs.org/',
   },
 ];
 
-/**
- * /projeler — APEX’in yürüttüğü özgün yazılım, ürün ve Ar-Ge projeleri.
- */
+export const SPONSOR_ITEMS: PartnerItem[] = [
+  {
+    ...logos('iste', 'cards'),
+    name: 'İskenderun Teknik Üniversitesi',
+    field: 'Akademik & Teknoloji Ekosistemi',
+    about:
+      'İskenderun merkezli teknik üniversite olarak mühendislik, teknoloji, inovasyon ve girişimcilik odaklı eğitim ve uygulamalı araştırma yürütür. İSTE-TTO, araştırma merkezleri ve öğrenci topluluklarıyla bölgedeki genç teknoloji girişimlerine güçlü bir akademik zemin sunar.',
+    highlights: [
+      'Mühendislik, havacılık, denizcilik ve teknoloji odaklı fakülte yapısı',
+      'İSTE-TTO, Ar-Ge projeleri ve uygulamalı mühendislik laboratuvarları',
+      'Teknoversite vizyonu, öğrenci kulüpleri ve bölgesel girişimcilik desteği',
+    ],
+    websiteUrl: 'https://www.iste.edu.tr/',
+  },
+  {
+    ...logos('hatay-mku', 'cards'),
+    name: 'Hatay Mustafa Kemal Üniversitesi',
+    field: 'Akademik & Gençlik Ekosistemi',
+    about:
+      '1992’den bu yana Antakya Tayfur Sökmen Kampüsü merkezli olarak lisans ve lisansüstü eğitim veren Hatay’ın köklü üniversitesidir. TEKNOFEST toplulukları, oyun geliştirme yarışmaları ve liderlik zirveleriyle bölgenin nitelikli genç yeteneklerini destekler.',
+    highlights: [
+      'Çok disiplinli fakülteler, enstitü ve meslek yüksekokullarıyla geniş akademi',
+      'TEKNOFEST toplulukları, liderlik zirveleri ve öğrenci proje yarışmaları',
+      'Antakya ve Hatay genelinde sürdürülebilir araştırma ve topluluk ağı',
+    ],
+    websiteUrl: 'https://mku.edu.tr/',
+  },
+  {
+    ...logos('aspire-leaders', 'cards'),
+    name: 'Aspire Leaders',
+    field: 'Küresel Liderlik & Girişimcilik Ağı',
+    about:
+      'Harvard Business School öncülüğünde başlatılan ve 195 ülkeden ilk nesil üniversite öğrencilerini destekleyen küresel liderlik enstitüsüdür. Ücretsiz çevrim içi liderlik programı, yapay zekâ destekli hızlandırıcılar, mentorluk ve tohum fonlarıyla genç liderlerin etki projelerini büyütür.',
+    highlights: [
+      '195 ülkede 800.000+ gence ulaşan küresel liderlik ve mezun topluluğu',
+      'Ücretsiz Aspire Leaders Program ve yapay zekâ destekli hızlandırıcı eğitimleri',
+      'Mezun etki projelerine tohum fonu, uluslararası mentorluk ve kariyer erişimi',
+    ],
+    websiteUrl: 'https://www.aspireleaders.org/',
+  },
+  {
+    ...logos('bizden-soyle', 'cards'),
+    name: 'Bizden Söyle',
+    field: 'Yemek Siparişi & Canlı Teslimat Platformu',
+    about:
+      'Hatay Arsuz merkezli olarak müşteri, restoran ortağı ve kuryeyi tek uygulamada buluşturan yemek siparişi ve canlı teslimat platformudur. Mobil uygulama ve tarayıcı üzerinden çevredeki restoranları listeler, harita üstünde canlı kurye takibi ve güvenli ödeme altyapısıyla hızlı teslimat sağlar.',
+    highlights: [
+      'Müşteri, restoran ve kuryeyi tek ekosistemde birleştiren sipariş platformu',
+      'Hazırlık aşamasından kapıya kadar harita üzerinden canlı kurye konum takibi',
+      'Çoklu sepet, 3D Secure veya kapıda ödeme seçenekleri ve 7/24 canlı destek',
+    ],
+    websiteUrl: 'https://bizdensoyle.com/',
+  },
+];
+
 export const AGENCY_PROJECTS: AgencyProject[] = [
   {
-    id: 'proj-slot-01',
-    title: 'Proje Yuvası 01 · Yazılım & Otomasyon Ürünü',
-    stage: 'Hazırlık',
-    discipline: 'Bilgisayar Mühendisliği & YBS',
-    summary:
-      'APEX bünyesinde geliştirilen özgün SaaS, yapay zekâ iş akışı veya sektörel yazılım projesinin mimarisi ve canlı bağlantısı hazır olduğunda burada yayınlanacaktır.',
-    highlights: ['Gerçek ürün ekranı ve teknik özet alanı hazır', 'Canlı bağlantı veya demo erişimi bağlanabilir'],
-    placeholder: true,
+    ...logos('izkaydet', 'cards'),
+    title: 'İzKaydet',
+    category: 'Web & Eklenti',
+    summary: 'Web sitelerinde kullanıcı adımlarını kaydeden ve aynı akışları tekrar sınamayı sağlayan tarayıcı eklentisi.',
   },
   {
-    id: 'proj-slot-02',
-    title: 'Proje Yuvası 02 · Donanım, IoT & 3D Prototip',
-    stage: 'Hazırlık',
-    discipline: 'Makine & Elektrik-Elektronik Müh.',
-    summary:
-      '3D baskı prototipleme, sensör izleme veya elektrik-elektronik tabanlı saha mühendisliği projeleri doğrulandıkça bu alana eklenecektir.',
-    highlights: ['Teknik çizim ve prototip görseli alanı hazır', 'Saha ölçüm ve entegrasyon detayları eklenebilir'],
-    placeholder: true,
+    ...logos('vibeatlas', 'cards'),
+    title: 'VibeAtlas',
+    category: 'Yapay Zekâ & Otomasyon',
+    summary: 'Yaratıcı fikirleri konseptlere ve görsel ilham haritalarına dönüştürmeye yardımcı olan web uygulaması.',
   },
   {
-    id: 'proj-slot-03',
-    title: 'Proje Yuvası 03 · Sadakat & Kiosk Deneyimi',
-    stage: 'Hazırlık',
-    discipline: 'İşletme Sistemleri & Tasarım',
-    summary:
-      'Dijital/fiziki sadakat kartı ve self-servis kiosk yazılımı ekosistemine yönelik dikey ürün çalışmaları bu bölümde sergilenecektir.',
-    highlights: ['Kiosk ve sadakat akışı görsel alanı hazır', 'Sektörel kurulum örneği eklenebilir'],
-    placeholder: true,
+    ...logos('yzta-bilissel-performans', 'cards'),
+    title: 'YZTA Bilişsel Performans',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Bilişsel performans skorunu makine öğrenmesiyle tahmin eden YZTA 2026 Datathon veri bilimi çalışması.',
+  },
+  {
+    ...logos('zihingym', 'cards'),
+    title: 'ZihinGYM',
+    category: 'Yapay Zekâ & Otomasyon',
+    summary: 'Yapay zekâdan yardım almadan önce kendi çözümünü üretmeyi teşvik eden düşünme egzersizleri uygulaması.',
+  },
+  {
+    ...logos('bluwa', 'cards'),
+    title: 'Bluwa',
+    category: 'Donanım & IoT',
+    summary: 'Akıllı su yönetimi ve su tasarrufu için geliştirilen IoT destekli çözüm ve tanıtım projesi.',
+  },
+  {
+    ...logos('agriscore', 'cards'),
+    title: 'Agriscore',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Tarımsal üretim kayıtlarını ve nakit akışını birlikte değerlendirerek kredi incelemesine destek olur.',
+  },
+  {
+    ...logos('chekon', 'cards'),
+    title: 'Chekon',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Gelir, gider ve abonelikleri bir araya getirerek harcama kararlarının bütçeye etkisini gösteren kişisel ekonomi asistanı.',
+  },
+  {
+    ...logos('gokkubbe', 'cards'),
+    title: 'Gökkubbe',
+    category: 'Donanım & IoT',
+    summary: 'Arduino ve VL53L0X mesafe sensörüyle çevreyi tarayıp verileri Web Serial radar panelinde gösterir.',
+  },
+  {
+    ...logos('jarvis', 'cards'),
+    title: 'Jarvis',
+    category: 'Masaüstü & Mobil',
+    summary: 'Windows üzerinde Türkçe çalışan, yerel ve bulut tabanlı yapay zekâ araçlarını birleştiren masaüstü asistanı.',
+  },
+  {
+    ...logos('kargas-workflow', 'cards'),
+    title: 'Karga\'s Workflow',
+    category: 'Yapay Zekâ & Otomasyon',
+    summary: 'Kanıt tabanlı araştırma, yazılım geliştirme ve yapay zekâ iş akışı disiplinini düzenleyen çalışma sistemi.',
+    publicRepoUrl: 'https://github.com/akakarga/Karga-s-Workflow',
+  },
+  {
+    ...logos('kapicim', 'cards'),
+    title: 'Kapıcım',
+    category: 'Web & Eklenti',
+    summary: 'Apartman ve site yönetimlerinde aidat, banka hareketi, bakım ve karar kayıtlarını bina bazında toplar.',
+  },
+  {
+    ...logos('ogrenceasy', 'cards'),
+    title: 'Öğrenceasy',
+    category: 'Web & Eklenti',
+    summary: 'İSTE öğrencilerinin ders programlarına uygun etkinlikleri ve mekânları bulup İskenderun’da günlerini planlamasını sağlar.',
+  },
+  {
+    ...logos('pinti', 'cards'),
+    title: 'Pinti',
+    category: 'Finans & Veri Bilimi',
+    summary: 'E-ticaret satıcılarının komisyon, kargo, reklam ve iadeleri hesaba katarak ürün kârlılığını incelemesini sağlar.',
+    publicRepoUrl: 'https://github.com/akakarga/pinti',
+  },
+  {
+    ...logos('pistol-wars', 'cards'),
+    title: 'Pistol Wars',
+    category: 'Donanım & Oyun',
+    summary: 'Silahların geri tepmesiyle hareket edilen, tek tuşla oynanan iki boyutlu fizik tabanlı düello oyunu.',
+    publicRepoUrl: 'https://github.com/akakarga/pistol-wars-overdrive',
+  },
+  {
+    ...logos('ravuno', 'cards'),
+    title: 'Ravuno',
+    category: 'Masaüstü & Mobil',
+    summary: 'Git kullanan yazılım ekiplerinin proje güncelliğini, değişiklikleri ve olası çakışmaları yerel olarak takip etmesini sağlar.',
+  },
+  {
+    ...logos('sortiva', 'cards'),
+    title: 'Sortiva',
+    category: 'Masaüstü & Mobil',
+    summary: 'Bilgisayardaki dosyaları yerel öncelikli yapay zekâ ile sınıflandırmaya ve düzenlemeye yardımcı masaüstü uygulaması.',
+  },
+  {
+    ...logos('raventrade', 'cards'),
+    title: 'RavenTrade',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Piyasa verilerini toplamak, işlem stratejilerini geçmiş verilerle sınamak ve gerçek emir vermeden izlemek için geliştirilen platform.',
+  },
+  {
+    ...logos('turkish-finbot', 'cards'),
+    title: 'Turkish FinBot',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Borsa İstanbul verilerini birden fazla yapay zekâ ajanıyla analiz eder ve stratejileri geçmiş verilerle sınar.',
+  },
+  {
+    ...logos('tamam', 'cards'),
+    title: 'Tamam',
+    category: 'Masaüstü & Mobil',
+    summary: 'Ocağı kapatma ve kapıyı kilitleme gibi günlük güvenlik kontrollerini Android cihazda çevrimdışı kaydeder.',
+  },
+  {
+    ...logos('telco-churn', 'cards'),
+    title: 'Telco Churn',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Telekom müşterilerinin abonelikten ayrılma olasılığını tahmin eden makine öğrenmesi API’si ve sonuç paneli.',
+    publicRepoUrl: 'https://github.com/akakarga/telco-customer-churn-prediction-team23-yztap2p',
   },
 ];
 
-/**
- * /istirakler — APEX iştirakleri ve bağlı girişimler.
- */
-export const AFFILIATE_ITEMS: AffiliateItem[] = [
+export const PORTFOLIO_CASES: PortfolioCase[] = [
   {
-    id: 'aff-slot-01',
-    name: 'İştirak Yuvası 01',
-    field: 'Marka / Girişim Alanı Bekleniyor',
-    summary: 'İştirak logosu, faaliyet alanı ve kısa tanıtımı onaylandığında bu karta eklenecektir.',
-    placeholder: true,
+    id: 'eva-bayan-kuaforu',
+    title: 'EVA Bayan Kuaförü · Marka Vitrini & Web Deneyimi',
+    source: 'APEX Üretimi',
+    sector: 'Güzellik & Salon · Talas, Kayseri',
+    category: 'Marka & Web',
+    summary:
+      'Talas, Kayseri’deki EVA Bayan Kuaförü için marka diliyle uyumlu sinematik vitrin web tasarımı, logo uyarlaması, sosyal medya görselleri ve tek dokunuşla WhatsApp randevu akışı geliştirildi.',
+    deliverables: [
+      'Sinematik video açılışlı, mobil uyumlu editoryal web tasarımı',
+      'Gerçek saç ve renk çalışmaları galerisi ile filtrelenebilir hizmet menüsü',
+      'Marka logosu, sosyal medya içerikleri ve doğrudan WhatsApp randevu akışı',
+    ],
+    image: '/images/portfolio/eva-bayan-kuaforu.jpg',
+    imageAlt: 'EVA Bayan Kuaförü için tasarlanan sinematik web vitrini açılış ekranı',
+    href: 'https://www.instagram.com/evabayankuaforu/',
+    hrefLabel: 'Instagram sayfasını gör',
   },
   {
-    id: 'aff-slot-02',
-    name: 'İştirak Yuvası 02',
-    field: 'Marka / Girişim Alanı Bekleniyor',
-    summary: 'İştirak logosu, faaliyet alanı ve kısa tanıtımı onaylandığında bu karta eklenecektir.',
-    placeholder: true,
+    id: 'zak-saha-sistemleri',
+    title: '81 Aktif İşletmede Satış Noktası & Saha Sistemleri',
+    source: 'ZAK Yazılım İş Ortaklığı',
+    sector: 'Restoran, Perakende & Kuyumculuk · Hatay, Adana & KKTC',
+    category: 'İşletme Sistemleri',
+    summary:
+      'ZAK Yazılım iş ortaklığıyla restoran, kafe, market, kuruyemişçi ve kuyumcularda barkod, stok, masa/adisyon ve POS donanım kurulumları sahada aktif olarak çalışıyor. İkram Künefe, Sandal Restaurant, Yelken Döner, Doğu Unlu Mamülleri, BERÇAĞ Kuyumculuk ve Müze De Bahçe (Lefkoşa) dahil 81 işletmede kesintisiz kullanım sürüyor.',
+    deliverables: [
+      'Restoran ve kafelerde masa düzeni, mutfak yazıcısı, adisyon ve paket servis kurulumu',
+      'Market, şarküteri ve kuyumcularda barkodlu hızlı satış, stok ve canlı kur takibi',
+      'Dokunmatik POS terminali, barkod okuyucu, online terazi ve yerinde ekip eğitimi',
+    ],
+    image: '/images/portfolio/zak-musteri-haritasi.jpg',
+    imageAlt: 'ZAK Yazılım müşteri haritasında Hatay, Adana ve KKTC genelindeki 81 aktif işletme',
+    href: 'https://zakreferans.zakgoldman.com/',
+    hrefLabel: '81 aktif müşteri haritası',
+    internalTo: '/cozumler/isletme-sistemleri',
+    internalLabel: 'İşletme Sistemleri',
   },
   {
-    id: 'aff-slot-03',
-    name: 'İştirak Yuvası 03',
-    field: 'Marka / Girişim Alanı Bekleniyor',
-    summary: 'İştirak logosu, faaliyet alanı ve kısa tanıtımı onaylandığında bu karta eklenecektir.',
-    placeholder: true,
-  },
-];
-
-/**
- * /sponsorlar — Etkinlik, topluluk ve proje sponsorları.
- */
-export const SPONSOR_ITEMS: SponsorItem[] = [
-  {
-    id: 'spn-slot-01',
-    name: 'Sponsor Yuvası 01',
-    tier: 'Ana Destekçi Yuvası',
-    summary: 'Sponsor marka logosu ve destek kapsamı paylaşıldığında tek renkli kurumsal standartla bu alanda yer alacaktır.',
-    placeholder: true,
+    id: 'sanaltur360-mekanlar',
+    title: '360° Sanal Tur & Dijital İkiz Uygulamaları',
+    source: 'Sanaltur360 İştiraki',
+    sector: 'Otel, Kafe, Perakende & Sağlık · Hatay & Gaziantep',
+    category: '360° & Dijital İkiz',
+    summary:
+      'Sanaltur360 iştirakimizle konaklama, yeme-içme, showroom ve sağlık işletmelerinin mekânları 7/24 gezilebilir 360° sanal turlara dönüştürülüyor. Azul Hotel, Kahve Diyarı İskenderun, Tatlım Bank Ali Kılınç, Panorama Lavidas, Güçlü Kuruyemiş, Kırmızıoğlu Group, Zeno Mobilya ve Çözüm KBB Merkezi öne çıkan canlı projeler arasında yer alıyor.',
+    deliverables: [
+      'Yüksek çözünürlüklü 360° panoramik çekim ve VR uyumlu etkileşimli gezinti',
+      'Google Street View, Google Haritalar ve Apple Maps konum entegrasyonu',
+      'Tıklanabilir bilgi noktaları (infospot) ve web sitesine gömülebilir tur altyapısı',
+    ],
+    image: '/images/portfolio/sanaltur360-azul-otel.jpg',
+    imageAlt: 'Sanaltur360 tarafından hazırlanan Azul Otel Arsuz 360 derece sanal tur görünümü',
+    href: 'https://www.sanaltur360.com/sanal-turlar',
+    hrefLabel: 'Canlı 360° turları incele',
   },
   {
-    id: 'spn-slot-02',
-    name: 'Sponsor Yuvası 02',
-    tier: 'Teknoloji & Saha Yuvası',
-    summary: 'Sponsor marka logosu ve destek kapsamı paylaşıldığında tek renkli kurumsal standartla bu alanda yer alacaktır.',
-    placeholder: true,
-  },
-  {
-    id: 'spn-slot-03',
-    name: 'Sponsor Yuvası 03',
-    tier: 'Etkinlik & Topluluk Yuvası',
-    summary: 'Sponsor marka logosu ve destek kapsamı paylaşıldığında tek renkli kurumsal standartla bu alanda yer alacaktır.',
-    placeholder: true,
-  },
-  {
-    id: 'spn-slot-04',
-    name: 'Sponsor Yuvası 04',
-    tier: 'Çözüm Destekçisi Yuvası',
-    summary: 'Sponsor marka logosu ve destek kapsamı paylaşıldığında tek renkli kurumsal standartla bu alanda yer alacaktır.',
-    placeholder: true,
+    id: 'robotik-kutuphanem-3d',
+    title: '3D Baskı Atölyesi, Devre Simülasyonu & Donanım Arşivi',
+    source: 'Robotik Kütüphanem İştiraki',
+    sector: '3D Baskı, Gömülü Sistem & Eğitim · Türkiye Geneli',
+    category: '3D Baskı & Donanım',
+    summary:
+      'Robotik Kütüphanem iştirakimiz, APEX projelerinin 3D baskı ve gömülü donanım prototipleme ayağını yürütüyor. Tarayıcı üzerinden model hazırlayan 3D Atölye, Arduino/ESP32/Raspberry Pi için 1.100’den fazla uygulamalı proje arşivi ve etkileşimli Devre Laboratuvarı ile tasarımdan fiziksel üretime hızlı geçiş sağlanıyor.',
+    deliverables: [
+      'İsimlik, tabela, pano, prototip parça ve kişiye özel çok renkli PLA 3D baskı',
+      'Arduino Uno/Nano, ESP32, Raspberry Pi ve Python’da 1.100+ devre ve kod arşivi',
+      'Tarayıcı tabanlı etkileşimli Devre Laboratuvarı ve sensör/mikrodenetleyici simülasyonu',
+    ],
+    image: '/images/portfolio/robotik-3d-atolye.jpg',
+    imageAlt: 'Robotik Kütüphanem 3D Atölye tarayıcı içi 3D baskı tasarım ve baskı tablası önizlemesi',
+    href: 'https://www.xn--robotikktphanem-6vbb.com/3d-at%C3%B6lye',
+    hrefLabel: '3D Atölye ve projeleri incele',
+    internalTo: '/cozumler/sanayi-ve-b2b',
+    internalLabel: 'Sanayi & 3D Baskı',
   },
 ];

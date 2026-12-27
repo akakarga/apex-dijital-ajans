@@ -94,6 +94,19 @@ function HardwarePreviewModal({
         <div className="product-modal-body">
           <h3 id="product-modal-title">{item.name}</h3>
           <p className="detail-copy">{item.process}</p>
+          {item.specs && item.specs.length > 0 && (
+            <div className="product-specs-block">
+              <p className="detail-label">Ürün özellikleri</p>
+              <dl className="product-specs">
+                {item.specs.map(spec => (
+                  <div key={spec.label}>
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           <ul className="detail-points">
             {item.deliverables.map(point => (
               <li key={point}>
@@ -134,6 +147,17 @@ export function ServiceList({ items }: { items: Entry[] }) {
           return (
             <li key={item.id} className={selected ? 'is-selected' : ''}>
               <div className={'service-row' + (isHardware ? ' has-preview' : '')}>
+                {isHardware && item.image && (
+                  <button
+                    type="button"
+                    className="service-thumb"
+                    onClick={() => setPreviewItem(item)}
+                    aria-hidden="true"
+                    tabIndex={-1}
+                  >
+                    <img src={item.image} alt="" loading="lazy" />
+                  </button>
+                )}
                 <button
                   type="button"
                   className="service-main"
@@ -171,6 +195,19 @@ export function ServiceList({ items }: { items: Entry[] }) {
               </div>
               {selected && (
                 <div className="service-detail">
+                  {isHardware && item.specs && item.specs.length > 0 && (
+                    <div className="product-specs-block is-inline">
+                      <p className="detail-label">Ürün özellikleri</p>
+                      <dl className="product-specs">
+                        {item.specs.map(spec => (
+                          <div key={spec.label}>
+                            <dt>{spec.label}</dt>
+                            <dd>{spec.value}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
+                  )}
                   <p className="detail-label">Bu işlemde neler yapıyoruz?</p>
                   <p className="detail-copy">{item.process}</p>
                   <ul className="detail-points">

@@ -16,7 +16,7 @@ const WORK_LINKS = [
   {
     to: '/portfoy',
     label: 'Portföyümüz',
-    note: 'APEX üretimleri ile ZAK Yazılım, Sanaltur360 ve Robotik Kütüphanem saha çalışmaları.',
+    note: 'ZAK Yazılım, Sanaltur360, DMY360Ajans, Robotik Kütüphanem ve APEX saha çalışmaları.',
     image: assetUrl('/images/brand-physical-signage.jpg'),
   },
   {
@@ -37,13 +37,13 @@ const CORPORATE_LINKS = [
   {
     to: '/istirakler',
     label: 'İştiraklerimiz',
-    note: 'İşletme yazılımları, 360° sanal tur, 3D baskı ve girişimcilik alanındaki iştiraklerimiz.',
+    note: 'İşletme sistemleri, 360° sanal tur, medya/sadakat, 3D baskı ve girişimcilik iştiraklerimiz.',
     image: assetUrl('/images/pr-event-stage.jpg'),
   },
   {
     to: '/sponsorlar',
     label: 'Sponsorlarımız',
-    note: 'Akademik, girişimcilik ve yerel teknoloji ekosistemimize destek veren kurum ve platformlar.',
+    note: 'Akademik, girişimcilik, topluluk ve yerel teknoloji ekosistemimize destek veren kurum ve markalar.',
     image: assetUrl('/images/blog-editorial-desk.jpg'),
   },
 ];

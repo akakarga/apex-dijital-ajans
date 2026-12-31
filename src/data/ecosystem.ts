@@ -22,6 +22,7 @@ export interface PartnerItem extends LogoItem {
   about: string;
   highlights: string[];
   websiteUrl: string;
+  websiteLabel?: string;
   portfolioHref?: string;
   portfolioLabel?: string;
 }
@@ -62,13 +63,15 @@ function logos(id: string, format: 'cards' | 'marquee'): LogoItem {
 export const MARQUEE_PARTNERS: MarqueePartner[] = [
   { ...logos('iste', 'marquee'), name: 'İskenderun Teknik Üniversitesi', kind: 'Sponsor', width: 377 },
   { ...logos('eva-bayan-kuaforu', 'marquee'), name: 'EVA Bayan Kuaförü', kind: 'Portföy', width: 147 },
-  { ...logos('aspire-leaders', 'marquee'), name: 'Aspire Leaders', kind: 'Sponsor', width: 301 },
-  { ...logos('hatay-mku', 'marquee'), name: 'Hatay Mustafa Kemal Üniversitesi', kind: 'Sponsor', width: 162 },
-  { ...logos('aspire-turkiye', 'marquee'), name: 'Aspire Türkiye Alumni Hub', kind: 'İştirak', width: 384 },
-  { ...logos('robotik-kutuphanem', 'marquee'), name: 'Robotik Kütüphanem', kind: 'İştirak', width: 162 },
-  { ...logos('bizden-soyle', 'marquee'), name: 'Bizden Söyle', kind: 'Sponsor', width: 162 },
-  { ...logos('sanal360tur-hatay', 'marquee'), name: 'Sanaltur360', kind: 'İştirak', width: 257 },
   { ...logos('zak-yazilim', 'marquee'), name: 'ZAK Yazılım', kind: 'İştirak', width: 249 },
+  { ...logos('base-coffee-roastery', 'marquee'), name: 'Base Coffee Roastery', kind: 'Sponsor', width: 187 },
+  { ...logos('dmy360-ajans', 'marquee'), name: 'DMY360Ajans', kind: 'İştirak', width: 384 },
+  { ...logos('hatay-mku', 'marquee'), name: 'Hatay Mustafa Kemal Üniversitesi', kind: 'Sponsor', width: 162 },
+  { ...logos('sanal360tur-hatay', 'marquee'), name: 'Sanaltur360', kind: 'İştirak', width: 257 },
+  { ...logos('bizden-soyle', 'marquee'), name: 'Bizden Söyle', kind: 'Sponsor', width: 162 },
+  { ...logos('aspire-leaders', 'marquee'), name: 'Aspire Leaders', kind: 'Sponsor', width: 301 },
+  { ...logos('robotik-kutuphanem', 'marquee'), name: 'Robotik Kütüphanem', kind: 'İştirak', width: 162 },
+  { ...logos('aspire-turkiye', 'marquee'), name: 'Aspire Türkiye Alumni Hub', kind: 'İştirak', width: 384 },
 ];
 
 export const AFFILIATE_ITEMS: PartnerItem[] = [
@@ -102,6 +105,22 @@ export const AFFILIATE_ITEMS: PartnerItem[] = [
     ],
     websiteUrl: 'https://www.sanaltur360.com/',
     portfolioHref: '/portfoy#sanaltur360-mekanlar',
+    portfolioLabel: 'Portföy çalışmasını gör',
+  },
+  {
+    ...logos('dmy360-ajans', 'cards'),
+    name: 'DMY360Ajans',
+    field: 'Medya, 360° Sanal Tur, QR & Sadakat Sistemleri',
+    about:
+      'İskenderun Teknik Üniversitesi Teknopark bünyesinde faaliyet gösteren DMY360 Medya Reklam Ajans; 360° sanal tur, dijital ikiz, QR menü, NFC kartvizit, Hepgel dijital sadakat kartı, harita konum kaydı ve firmaya özel yapay zekâ destekli CRM çözümleri sunar. 20’den fazla sektörde 250’yi aşkın tamamlanan proje ve 500’ü aşkın sahne çekimiyle işletmelerin dijital görünürlüğünü tek merkezden yönetir.',
+    highlights: [
+      '360° sanal tur, dijital ikiz, drone çekimi ve işletme tanıtım / yol tarifi videoları',
+      'Hepgel dijital sadakat kartı, işletmeye özel QR menü ve NFC dijital kartvizit (vCard / biolink)',
+      'Google, Apple, Yandex, Tripadvisor ve Instagram harita kaydı ile reklam ve sosyal medya yönetimi',
+      'Kurumsal kimlik, web sitesi, marka/patent danışmanlığı ve firmaya özel yapay zekâ destekli CRM',
+    ],
+    websiteUrl: 'https://dmy360ajans.com/',
+    portfolioHref: '/portfoy#dmy360-ajans',
     portfolioLabel: 'Portföy çalışmasını gör',
   },
   {
@@ -189,44 +208,35 @@ export const SPONSOR_ITEMS: PartnerItem[] = [
     ],
     websiteUrl: 'https://bizdensoyle.com/',
   },
+  {
+    ...logos('base-coffee-roastery', 'cards'),
+    name: 'Base Coffee Roastery',
+    field: 'Nitelikli Kahve & Topluluk Mekânı',
+    about:
+      'Hatay Arsuz (Karaağaç Konarlı) merkezli nitelikli kahve kavurma ve kafe markasıdır. Özenle hazırlanan kahve çeşitleri, focaccia ve sağlıklı içeceklerinin yanı sıra 09.00–06.00 saatleri arasındaki uzun çalışma düzeni, sessiz çalışma alanı ve topluluk etkinlikleriyle bölgedeki gençlere ve üreticilere buluşma noktası sunar.',
+    highlights: [
+      'Nitelikli kavrulmuş kahve çeşitleri, focaccia ve sağlıklı içecek seçkisi',
+      'Sessiz çalışma ortamı ve vize dönemleri dahil 09.00–06.00 arası kesintisiz açık saatler',
+      'Müzik, atölye ve yerel topluluk etkinlikleriyle Arsuz–İskenderun buluşma noktası',
+    ],
+    websiteUrl: 'https://www.instagram.com/basecoffeeroastery_/',
+    websiteLabel: 'Instagram sayfasını ziyaret et',
+  },
 ];
 
+// Alphabetically sorted (tr-TR, A -> Z)
 export const AGENCY_PROJECTS: AgencyProject[] = [
   {
-    ...logos('izkaydet', 'cards'),
-    title: 'İzKaydet',
-    category: 'Web & Eklenti',
-    summary: 'Web sitelerinde kullanıcı adımlarını kaydeden ve aynı akışları tekrar sınamayı sağlayan tarayıcı eklentisi.',
-  },
-  {
-    ...logos('vibeatlas', 'cards'),
-    title: 'VibeAtlas',
-    category: 'Yapay Zekâ & Otomasyon',
-    summary: 'Yaratıcı fikirleri konseptlere ve görsel ilham haritalarına dönüştürmeye yardımcı olan web uygulaması.',
-  },
-  {
-    ...logos('yzta-bilissel-performans', 'cards'),
-    title: 'YZTA Bilişsel Performans',
+    ...logos('agriscore', 'cards'),
+    title: 'Agriscore',
     category: 'Finans & Veri Bilimi',
-    summary: 'Bilişsel performans skorunu makine öğrenmesiyle tahmin eden YZTA 2026 Datathon veri bilimi çalışması.',
-  },
-  {
-    ...logos('zihingym', 'cards'),
-    title: 'ZihinGYM',
-    category: 'Yapay Zekâ & Otomasyon',
-    summary: 'Yapay zekâdan yardım almadan önce kendi çözümünü üretmeyi teşvik eden düşünme egzersizleri uygulaması.',
+    summary: 'Tarımsal üretim kayıtlarını ve nakit akışını birlikte değerlendirerek kredi incelemesine destek olur.',
   },
   {
     ...logos('bluwa', 'cards'),
     title: 'Bluwa',
     category: 'Donanım & IoT',
     summary: 'Akıllı su yönetimi ve su tasarrufu için geliştirilen IoT destekli çözüm ve tanıtım projesi.',
-  },
-  {
-    ...logos('agriscore', 'cards'),
-    title: 'Agriscore',
-    category: 'Finans & Veri Bilimi',
-    summary: 'Tarımsal üretim kayıtlarını ve nakit akışını birlikte değerlendirerek kredi incelemesine destek olur.',
   },
   {
     ...logos('chekon', 'cards'),
@@ -241,10 +251,22 @@ export const AGENCY_PROJECTS: AgencyProject[] = [
     summary: 'Arduino ve VL53L0X mesafe sensörüyle çevreyi tarayıp verileri Web Serial radar panelinde gösterir.',
   },
   {
+    ...logos('izkaydet', 'cards'),
+    title: 'İzKaydet',
+    category: 'Web & Eklenti',
+    summary: 'Web sitelerinde kullanıcı adımlarını kaydeden ve aynı akışları tekrar sınamayı sağlayan tarayıcı eklentisi.',
+  },
+  {
     ...logos('jarvis', 'cards'),
     title: 'Jarvis',
     category: 'Masaüstü & Mobil',
     summary: 'Windows üzerinde Türkçe çalışan, yerel ve bulut tabanlı yapay zekâ araçlarını birleştiren masaüstü asistanı.',
+  },
+  {
+    ...logos('kapicim', 'cards'),
+    title: 'Kapıcım',
+    category: 'Web & Eklenti',
+    summary: 'Apartman ve site yönetimlerinde aidat, banka hareketi, bakım ve karar kayıtlarını bina bazında toplar.',
   },
   {
     ...logos('kargas-workflow', 'cards'),
@@ -252,12 +274,6 @@ export const AGENCY_PROJECTS: AgencyProject[] = [
     category: 'Yapay Zekâ & Otomasyon',
     summary: 'Kanıt tabanlı araştırma, yazılım geliştirme ve yapay zekâ iş akışı disiplinini düzenleyen çalışma sistemi.',
     publicRepoUrl: 'https://github.com/akakarga/Karga-s-Workflow',
-  },
-  {
-    ...logos('kapicim', 'cards'),
-    title: 'Kapıcım',
-    category: 'Web & Eklenti',
-    summary: 'Apartman ve site yönetimlerinde aidat, banka hareketi, bakım ve karar kayıtlarını bina bazında toplar.',
   },
   {
     ...logos('ogrenceasy', 'cards'),
@@ -280,6 +296,12 @@ export const AGENCY_PROJECTS: AgencyProject[] = [
     publicRepoUrl: 'https://github.com/akakarga/pistol-wars-overdrive',
   },
   {
+    ...logos('raventrade', 'cards'),
+    title: 'RavenTrade',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Piyasa verilerini toplamak, işlem stratejilerini geçmiş verilerle sınamak ve gerçek emir vermeden izlemek için geliştirilen platform.',
+  },
+  {
     ...logos('ravuno', 'cards'),
     title: 'Ravuno',
     category: 'Masaüstü & Mobil',
@@ -290,18 +312,6 @@ export const AGENCY_PROJECTS: AgencyProject[] = [
     title: 'Sortiva',
     category: 'Masaüstü & Mobil',
     summary: 'Bilgisayardaki dosyaları yerel öncelikli yapay zekâ ile sınıflandırmaya ve düzenlemeye yardımcı masaüstü uygulaması.',
-  },
-  {
-    ...logos('raventrade', 'cards'),
-    title: 'RavenTrade',
-    category: 'Finans & Veri Bilimi',
-    summary: 'Piyasa verilerini toplamak, işlem stratejilerini geçmiş verilerle sınamak ve gerçek emir vermeden izlemek için geliştirilen platform.',
-  },
-  {
-    ...logos('turkish-finbot', 'cards'),
-    title: 'Turkish FinBot',
-    category: 'Finans & Veri Bilimi',
-    summary: 'Borsa İstanbul verilerini birden fazla yapay zekâ ajanıyla analiz eder ve stratejileri geçmiş verilerle sınar.',
   },
   {
     ...logos('tamam', 'cards'),
@@ -316,27 +326,33 @@ export const AGENCY_PROJECTS: AgencyProject[] = [
     summary: 'Telekom müşterilerinin abonelikten ayrılma olasılığını tahmin eden makine öğrenmesi API’si ve sonuç paneli.',
     publicRepoUrl: 'https://github.com/akakarga/telco-customer-churn-prediction-team23-yztap2p',
   },
+  {
+    ...logos('turkish-finbot', 'cards'),
+    title: 'Turkish FinBot',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Borsa İstanbul verilerini birden fazla yapay zekâ ajanıyla analiz eder ve stratejileri geçmiş verilerle sınar.',
+  },
+  {
+    ...logos('vibeatlas', 'cards'),
+    title: 'VibeAtlas',
+    category: 'Yapay Zekâ & Otomasyon',
+    summary: 'Yaratıcı fikirleri konseptlere ve görsel ilham haritalarına dönüştürmeye yardımcı olan web uygulaması.',
+  },
+  {
+    ...logos('yzta-bilissel-performans', 'cards'),
+    title: 'YZTA Bilişsel Performans',
+    category: 'Finans & Veri Bilimi',
+    summary: 'Bilişsel performans skorunu makine öğrenmesiyle tahmin eden YZTA 2026 Datathon veri bilimi çalışması.',
+  },
+  {
+    ...logos('zihingym', 'cards'),
+    title: 'ZihinGYM',
+    category: 'Yapay Zekâ & Otomasyon',
+    summary: 'Yapay zekâdan yardım almadan önce kendi çözümünü üretmeyi teşvik eden düşünme egzersizleri uygulaması.',
+  },
 ];
 
 export const PORTFOLIO_CASES: PortfolioCase[] = [
-  {
-    id: 'eva-bayan-kuaforu',
-    title: 'EVA Bayan Kuaförü · Marka Vitrini & Web Deneyimi',
-    source: 'APEX Üretimi',
-    sector: 'Güzellik & Salon · Talas, Kayseri',
-    category: 'Marka & Web',
-    summary:
-      'Talas, Kayseri’deki EVA Bayan Kuaförü için marka diliyle uyumlu sinematik vitrin web tasarımı, logo uyarlaması, sosyal medya görselleri ve tek dokunuşla WhatsApp randevu akışı geliştirildi.',
-    deliverables: [
-      'Sinematik video açılışlı, mobil uyumlu editoryal web tasarımı',
-      'Gerçek saç ve renk çalışmaları galerisi ile filtrelenebilir hizmet menüsü',
-      'Marka logosu, sosyal medya içerikleri ve doğrudan WhatsApp randevu akışı',
-    ],
-    image: '/images/portfolio/eva-bayan-kuaforu.jpg',
-    imageAlt: 'EVA Bayan Kuaförü için tasarlanan sinematik web vitrini açılış ekranı',
-    href: 'https://www.instagram.com/evabayankuaforu/',
-    hrefLabel: 'Instagram sayfasını gör',
-  },
   {
     id: 'zak-saha-sistemleri',
     title: '81 Aktif İşletmede Satış Noktası & Saha Sistemleri',
@@ -376,6 +392,26 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     hrefLabel: 'Canlı 360° turları incele',
   },
   {
+    id: 'dmy360-ajans',
+    title: '360° Sanal Tur, QR Menü, Hepgel & Dijital Görünürlük',
+    source: 'DMY360Ajans İştiraki',
+    sector: 'Perakende, Yeme-İçme & Yerel İşletmeler · İskenderun & Arsuz',
+    category: 'Medya & 360°',
+    summary:
+      'İSTE Teknopark merkezli DMY360 Medya Reklam Ajans iştirakimizle işletmelerin harita, telefon ve masa içi görünürlüğü tek merkezden kuruluyor. Meyli Butik (Arsuz), Kasido Waffle Numune, Güçlü Kuruyemiş (İskenderun) ve So Big Burger (Arsuz) dahil 20’den fazla sektörde 250+ tamamlanan proje ve 500+ sahne çekimiyle canlı uygulamalar yürütülüyor.',
+    deliverables: [
+      '360° sanal tur, dijital ikiz, drone çekimi ve işletme tanıtım / yol tarifi videoları',
+      'İşletmeye özel QR menü, NFC dijital kartvizit ve Hepgel dijital sadakat kartı',
+      'Google, Apple, Yandex ve Tripadvisor harita kaydı ile reklam ve yapay zekâ destekli CRM',
+    ],
+    image: '/images/portfolio/dmy360-ajans.jpg',
+    imageAlt: 'DMY360 Medya Reklam Ajans 360 derece sanal tur, QR menü, NFC kartvizit ve harita görünürlüğü vitrini',
+    href: 'https://dmy360ajans.com/',
+    hrefLabel: 'DMY360Ajans sitesini incele',
+    internalTo: '/istirakler#dmy360-ajans',
+    internalLabel: 'İştirak profili',
+  },
+  {
     id: 'robotik-kutuphanem-3d',
     title: '3D Baskı Atölyesi, Devre Simülasyonu & Donanım Arşivi',
     source: 'Robotik Kütüphanem İştiraki',
@@ -394,5 +430,23 @@ export const PORTFOLIO_CASES: PortfolioCase[] = [
     hrefLabel: '3D Atölye ve projeleri incele',
     internalTo: '/cozumler/sanayi-ve-b2b',
     internalLabel: 'Sanayi & 3D Baskı',
+  },
+  {
+    id: 'eva-bayan-kuaforu',
+    title: 'EVA Bayan Kuaförü · Marka Vitrini & Web Deneyimi',
+    source: 'APEX Üretimi',
+    sector: 'Güzellik & Salon · Talas, Kayseri',
+    category: 'Marka & Web',
+    summary:
+      'Talas, Kayseri’deki EVA Bayan Kuaförü için marka diliyle uyumlu sinematik vitrin web tasarımı, logo uyarlaması, sosyal medya görselleri ve tek dokunuşla WhatsApp randevu akışı geliştirildi.',
+    deliverables: [
+      'Sinematik video açılışlı, mobil uyumlu editoryal web tasarımı',
+      'Gerçek saç ve renk çalışmaları galerisi ile filtrelenebilir hizmet menüsü',
+      'Marka logosu, sosyal medya içerikleri ve doğrudan WhatsApp randevu akışı',
+    ],
+    image: '/images/portfolio/eva-bayan-kuaforu.jpg',
+    imageAlt: 'EVA Bayan Kuaförü için tasarlanan sinematik web vitrini açılış ekranı',
+    href: 'https://www.instagram.com/evabayankuaforu/',
+    hrefLabel: 'Instagram sayfasını gör',
   },
 ];

@@ -24,7 +24,7 @@ export function PortfolioPage() {
       <section className="catalog-title ink">
         <div className="wrap">
           <h1 className="headline">Portföyümüz<span className="period">.</span></h1>
-          <p>APEX üretimleri ile ZAK Yazılım, Sanaltur360 ve Robotik Kütüphanem iş birliğindeki sahada aktif çalışmalar.</p>
+          <p>ZAK Yazılım, Sanaltur360, DMY360Ajans ve Robotik Kütüphanem iş birlikleri ile APEX üretimlerindeki sahada aktif çalışmalar.</p>
         </div>
       </section>
 
@@ -149,7 +149,7 @@ function PartnerGrid({ items }: { items: PartnerItem[] }) {
             </ul>
             <div className="eco-card-actions">
               <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-link">
-                <span><span className="sr">{item.name} </span>Web sitesini ziyaret et</span>
+                <span><span className="sr">{item.name} </span>{item.websiteLabel ?? 'Web sitesini ziyaret et'}</span>
                 <ArrowUpRight aria-hidden />
               </a>
               {item.portfolioHref && item.portfolioLabel && (
@@ -172,7 +172,7 @@ export function AffiliatesPage() {
       <section className="catalog-title ink">
         <div className="wrap">
           <h1 className="headline">İştiraklerimiz<span className="period">.</span></h1>
-          <p>İşletme sistemleri, 360° sanal tur, 3D baskı ve girişimcilik alanlarında birlikte ürettiğimiz iştirak ve çözüm ortaklarımız.</p>
+          <p>İşletme sistemleri, 360° sanal tur, medya/sadakat çözümleri, 3D baskı ve girişimcilik alanlarında birlikte ürettiğimiz iştirak ve çözüm ortaklarımız.</p>
         </div>
       </section>
 
@@ -197,7 +197,7 @@ export function SponsorsPage() {
       <section className="catalog-title ink">
         <div className="wrap">
           <h1 className="headline">Sponsorlarımız<span className="period">.</span></h1>
-          <p>Akademik, girişimcilik ve yerel teknoloji ekosistemimize destek veren üniversiteler, kurumlar ve platformlar.</p>
+          <p>Akademik, girişimcilik, topluluk ve yerel teknoloji ekosistemimize destek veren üniversiteler, kurumlar, platformlar ve markalar.</p>
         </div>
       </section>
 
